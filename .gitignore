@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Local database & uploads
+/.pglite-data/
+/storage/
+*.db
+*.log
+
+# Environment
+.env
+.env*.local
+
+# IDE & OS
+.DS_Store
+*.pem
+next-env.d.ts
+tsconfig.tsbuildinfo
