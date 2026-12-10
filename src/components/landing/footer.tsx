@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import { Logo } from "@/components/brand/Logo";
 
 export function LandingFooter() {
   const currentYear = new Date().getFullYear();
@@ -11,10 +11,11 @@ export function LandingFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <Link href="/#home" className="inline-block">
-              <BrandLogo subtitle="Your Properties. Your Income. Under Control." />
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#737373]">
+            <Logo preset="footer" href="/#home" />
+            <p className="mt-3 text-xs font-medium tracking-wide text-[#176B52]">
+              Your Properties. Your Income. Under Control.
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#737373]">
               RENTDE is a modern rental property management platform helping
               landlords and property managers keep properties, tenants, rent
               collections, and rental income organized in one centralized

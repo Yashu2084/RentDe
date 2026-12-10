@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import { Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils/cn";
 
 const NAV_LINKS = [
@@ -48,13 +48,7 @@ export function LandingNavbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Brand */}
-        <Link
-          href="/#home"
-          className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/30"
-          aria-label="RENTDE Home"
-        >
-          <BrandLogo subtitle="Property Management" />
-        </Link>
+        <Logo preset="navbar" href="/#home" priority className="py-1" />
 
         {/* Center: Desktop Navigation */}
         <nav

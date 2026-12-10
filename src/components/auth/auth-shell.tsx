@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import { Logo } from "@/components/brand/Logo";
 
 interface AuthShellProps {
   title: string;
@@ -45,9 +45,10 @@ export function AuthShell({
           </Link>
 
           <div className="mt-8">
-            <Link href="/" className="inline-block">
-              <BrandLogo subtitle="Your Properties. Your Income. Under Control." />
-            </Link>
+            <Logo preset="auth" href="/" priority />
+            <p className="mt-2 text-xs font-medium text-[#176B52]">
+              Your Properties. Your Income. Under Control.
+            </p>
           </div>
 
           <h2 className="mt-8 text-2xl font-semibold tracking-tight text-[#171717]">
@@ -84,9 +85,7 @@ export function AuthShell({
       <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10 sm:px-6 lg:col-span-7 lg:py-12">
         <div className="w-full max-w-md">
           <div className="mb-6 flex items-center justify-between lg:hidden">
-            <Link href="/">
-              <BrandLogo subtitle="Property Management" />
-            </Link>
+            <Logo preset="auth" href="/" priority />
             <Link
               href="/"
               className="inline-flex items-center gap-1 text-xs font-medium text-[#737373] hover:text-[#171717]"
