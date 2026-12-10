@@ -1,9 +1,18 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
 
-export function BrandLogo({ compact = false }: { compact?: boolean }) {
+export function BrandLogo({
+  compact = false,
+  subtitle = "Property Workspace",
+  className,
+}: {
+  compact?: boolean;
+  subtitle?: string | null;
+  className?: string;
+}) {
   return (
-    <div className="inline-flex items-center gap-2.5">
-      <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#176B52] text-white shadow-subtle">
+    <div className={cn("inline-flex items-center gap-2.5", className)}>
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#176B52] text-white shadow-subtle">
         <svg
           width="18"
           height="18"
@@ -30,9 +39,11 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
           <span className="text-sm font-bold tracking-tight text-[#171717] leading-none">
             RENTDE
           </span>
-          <span className="text-[10px] font-medium text-[#737373] mt-0.5 leading-none">
-            Property Workspace
-          </span>
+          {subtitle ? (
+            <span className="mt-0.5 text-[10px] font-medium text-[#737373] leading-none">
+              {subtitle}
+            </span>
+          ) : null}
         </div>
       ) : null}
     </div>
