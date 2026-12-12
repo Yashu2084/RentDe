@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { getAuthSecret } from "@/lib/auth";
 
 export const ALLOWED_UPLOAD_MIME_TYPES = new Set([
   "application/pdf",
@@ -53,9 +54,8 @@ export function createSignedDownloadSignature(
   organizationId: string,
   expiresAtUnix: number
 ): string {
-  const secret = process.env.AUTH_SECRET || "rentde-dev-fallback-secret";
   return crypto
-    .createHmac("sha256", secret)
+    .createHmac("sha256", getAuthSecret())
     .update(`${documentId}:${organizationId}:${expiresAtUnix}`)
     .digest("hex");
 }

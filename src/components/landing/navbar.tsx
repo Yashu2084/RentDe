@@ -15,7 +15,11 @@ const NAV_LINKS = [
   { label: "Contact", href: "/#contact" },
 ];
 
-export function LandingNavbar() {
+export function LandingNavbar({
+  isAuthenticated = false,
+}: {
+  isAuthenticated?: boolean;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -68,19 +72,31 @@ export function LandingNavbar() {
 
         {/* Right: Auth Actions */}
         <div className="hidden lg:flex shrink-0 items-center gap-2.5">
-          <Link
-            href="/login"
-            className="whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium text-[#171717] transition-colors hover:bg-[#F7F8F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/30"
-          >
-            Sign In
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-md bg-[#176B52] px-4 py-2 text-sm font-medium text-white shadow-subtle transition-colors hover:bg-[#125742] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/40"
-          >
-            Get Started
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              href="/dashboard"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-md bg-[#176B52] px-4 py-2 text-sm font-medium text-white shadow-subtle transition-colors hover:bg-[#125742] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/40"
+            >
+              Dashboard
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium text-[#171717] transition-colors hover:bg-[#F7F8F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/30"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/register"
+                className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-md bg-[#176B52] px-4 py-2 text-sm font-medium text-white shadow-subtle transition-colors hover:bg-[#125742] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#176B52]/40"
+              >
+                Get Started
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Hamburger */}
@@ -123,21 +139,34 @@ export function LandingNavbar() {
             </Link>
           ))}
           <div className="mt-3 grid grid-cols-1 gap-2 border-t border-[#EAEAEA] pt-3 sm:grid-cols-2">
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#EAEAEA] bg-white px-4 text-sm font-medium text-[#171717] transition-colors hover:bg-[#F7F8F7]"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md bg-[#176B52] px-4 text-sm font-medium text-white transition-colors hover:bg-[#125742]"
-            >
-              Get Started
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md bg-[#176B52] px-4 text-sm font-medium text-white transition-colors hover:bg-[#125742] sm:col-span-2"
+              >
+                Dashboard
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#EAEAEA] bg-white px-4 text-sm font-medium text-[#171717] transition-colors hover:bg-[#F7F8F7]"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md bg-[#176B52] px-4 text-sm font-medium text-white transition-colors hover:bg-[#125742]"
+                >
+                  Get Started
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>

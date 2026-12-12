@@ -4,9 +4,11 @@
   "private": true,
   "description": "RENTDE — Production-ready Rental Property Management SaaS Platform",
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:render": "npx prisma migrate deploy && next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

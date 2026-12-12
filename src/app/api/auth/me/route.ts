@@ -8,11 +8,14 @@ import { handleApiError } from "@/lib/utils/api-response";
 export async function GET() {
   try {
     const ctx = await requireApiAuth();
-    return NextResponse.json({
-      user: ctx.user,
-      organization: ctx.organization,
-      role: ctx.role,
-    });
+    return NextResponse.json(
+      {
+        user: ctx.user,
+        organization: ctx.organization,
+        role: ctx.role,
+      },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
   } catch (error) {
     return handleApiError(error);
   }

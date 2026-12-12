@@ -1,17 +1,22 @@
 import React from "react";
 import type { Metadata } from "next";
+import { getCurrentAuth } from "@/lib/auth";
 import { LandingNavbar } from "@/components/landing/navbar";
 import { LandingFooter } from "@/components/landing/footer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms governing access to and use of the RENTDE platform.",
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const auth = await getCurrentAuth();
+
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
-      <LandingNavbar />
+      <LandingNavbar isAuthenticated={Boolean(auth)} />
       <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#176B52]">
           Legal

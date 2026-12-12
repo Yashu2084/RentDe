@@ -51,9 +51,23 @@ export function generateSecureToken(bytes = 32): string {
   return crypto.randomBytes(bytes).toString("hex");
 }
 
+const DEV_FALLBACK_AUTH_SECRET = "rentde-dev-fallback-secret";
+
+export function getAuthSecret(): string {
+  const secret = process.env.AUTH_SECRET?.trim();
+  if (secret && secret.length >= 16) {
+    return secret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "AUTH_SECRET environment variable must be set (at least 16 characters) in production."
+    );
+  }
+  return secret || DEV_FALLBACK_AUTH_SECRET;
+}
+
 export function hashToken(rawToken: string): string {
-  const secret = process.env.AUTH_SECRET || "rentde-dev-fallback-secret";
-  return crypto.createHmac("sha256", secret).update(rawToken).digest("hex");
+  return crypto.createHmac("sha256", getAuthSecret()).update(rawToken).digest("hex");
 }
 
 export async function createUserSession(params: {
@@ -102,7 +116,13 @@ export async function setSessionCookie(rawToken: string, expires: Date) {
 
 export async function clearSessionCookie() {
   const cookieStore = await cookies();
-  cookieStore.delete(SESSION_COOKIE_NAME);
+  cookieStore.set(SESSION_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 export async function getSessionFromToken(rawToken: string | undefined | null): Promise<AuthContext | null> {
