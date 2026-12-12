@@ -86,76 +86,17 @@ export async function registerOwnerAccount(input: {
 
   const passwordHash = await hashPassword(input.password);
   const workspaceName = input.organizationName?.trim() || `${input.name.trim()}'s Workspace`;
+  const rawVerifyToken = generateSecureToken(24);
+  const hashedVerifyToken = hashToken(rawVerifyToken);
 
-  let result: { user: Awaited<ReturnType<typeof prisma.user.create>>; organization: Awaited<ReturnType<typeof prisma.organization.create>> };
-  try {
-    result = await prisma.$transaction(async (tx) => {
-      const user = await tx.user.create({
-        data: {
-          name: input.name.trim(),
-          email,
-          phone: input.phone?.trim() || null,
-          passwordHash,
-        },
-      });
-
-      const organization = await tx.organization.create({
-        data: {
-          name: workspaceName,
-          slug: slugifyWorkspace(workspaceName),
-          country: "India",
-          currency: "INR",
-          timezone: "Asia/Kolkata",
-          dateFormat: "DD/MM/YYYY",
-          businessEmail: email,
-          businessPhone: input.phone?.trim() || null,
-        },
-      });
-
-      await tx.organizationMember.create({
-        data: {
-          organizationId: organization.id,
-          userId: user.id,
-          role: MemberRole.OWNER,
-          isDefault: true,
-        },
-      });
-
-      await tx.notificationTemplate.createMany({
-        data: DEFAULT_NOTIFICATION_TEMPLATES.map((tpl) => ({
-          organizationId: organization.id,
-          name: tpl.name,
-          type: tpl.type,
-          channel: tpl.channel,
-          subject: tpl.subject,
-          body: tpl.body,
-          isDefault: true,
-          isActive: true,
-        })),
-      });
-
-      await tx.verificationToken.create({
-        data: {
-          identifier: email,
-          token: hashedVerifyToken,
-          purpose: "EMAIL_VERIFY",
-          expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-        },
-      });
-
-      await recordAuditLog(
-        {
-          organizationId: organization.id,
-          userId: user.id,
-          action: "OWNER_REGISTERED",
-          entityType: "Organization",
-          entityId: organization.id,
-          summary: `Owner ${user.name} registered and created workspace ${organization.name}`,
-        },
-        tx
-      );
-
-      return { user, organization };
+  const result = await prisma.$transaction(async (tx) => {
+    const user = await tx.user.create({
+      data: {
+        name: input.name.trim(),
+        email,
+        phone: input.phone?.trim() || null,
+        passwordHash,
+      },
     });
 
     const organization = await tx.organization.create({
@@ -193,6 +134,15 @@ export async function registerOwnerAccount(input: {
       })),
     });
 
+    await tx.verificationToken.create({
+      data: {
+        identifier: email,
+        token: hashedVerifyToken,
+        purpose: "EMAIL_VERIFY",
+        expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      },
+    });
+
     await recordAuditLog(
       {
         organizationId: organization.id,
@@ -211,6 +161,7 @@ export async function registerOwnerAccount(input: {
   return {
     user: result.user,
     organization: result.organization,
+    rawVerifyToken,
   };
 }
 
