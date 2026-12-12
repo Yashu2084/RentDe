@@ -8,7 +8,7 @@ import {
 } from "@/lib/auth";
 import { recordAuditLog } from "@/services/audit.service";
 import { ServiceError } from "@/lib/utils/api-response";
-import { MemberRole, NotificationChannel, NotificationType, Prisma } from "@prisma/client";
+import { MemberRole, NotificationChannel, NotificationType } from "@prisma/client";
 
 function slugifyWorkspace(name: string): string {
   const base = name
