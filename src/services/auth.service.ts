@@ -85,8 +85,6 @@ export async function registerOwnerAccount(input: {
 
   const passwordHash = await hashPassword(input.password);
   const workspaceName = input.organizationName?.trim() || `${input.name.trim()}'s Workspace`;
-  const rawVerifyToken = generateSecureToken(24);
-  const hashedVerifyToken = hashToken(rawVerifyToken);
 
   const result = await prisma.$transaction(async (tx) => {
     const user = await tx.user.create({
@@ -133,15 +131,6 @@ export async function registerOwnerAccount(input: {
       })),
     });
 
-    await tx.verificationToken.create({
-      data: {
-        identifier: email,
-        token: hashedVerifyToken,
-        purpose: "EMAIL_VERIFY",
-        expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-      },
-    });
-
     await recordAuditLog(
       {
         organizationId: organization.id,
@@ -160,7 +149,6 @@ export async function registerOwnerAccount(input: {
   return {
     user: result.user,
     organization: result.organization,
-    verificationToken: rawVerifyToken,
   };
 }
 
