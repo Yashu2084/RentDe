@@ -36,13 +36,7 @@ export async function POST(req: NextRequest) {
 
     const parsed = registerSchema.parse(body);
 
-    const { user, organization, verificationToken } = await registerOwnerAccount({
-      name: parsed.name,
-      email: parsed.email,
-      password: parsed.password,
-      organizationName: parsed.organizationName,
-      phone: parsed.phone,
-    });
+    const { user, organization } = await registerOwnerAccount(parsed);
     const { rawToken, expires } = await createUserSession({
       userId: user.id,
       activeOrganizationId: organization.id,
@@ -62,14 +56,6 @@ export async function POST(req: NextRequest) {
           id: organization.id,
           name: organization.name,
         },
-        verificationNotice:
-          process.env.RESEND_API_KEY
-            ? "Verification email sent."
-            : "Email verification link generated (email provider not configured in this environment).",
-        devVerificationPath:
-          process.env.NODE_ENV !== "production" && !process.env.RESEND_API_KEY
-            ? `/api/auth/verify-email?token=${verificationToken}`
-            : undefined,
       },
       { status: 201 }
     );

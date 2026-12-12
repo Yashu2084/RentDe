@@ -16,7 +16,6 @@ describe("Phase 1 Integration: Auth, Workspace Creation & Multi-Tenant Isolation
     const {
       registerOwnerAccount,
       authenticateOwner,
-      verifyEmailToken,
       createPasswordResetToken,
       resetPasswordWithToken,
     } = await import("@/services/auth.service");
@@ -46,9 +45,13 @@ describe("Phase 1 Integration: Auth, Workspace Creation & Multi-Tenant Isolation
       authenticateOwner("rajesh@rentde.test", "WrongPass!")
     ).rejects.toThrow();
 
-    // Verify email token works
-    const verified = await verifyEmailToken(ownerA.verificationToken);
-    expect(verified.email).toBe("rajesh@rentde.test");
+    const emailVerificationTokens = await handle.prisma.verificationToken.count({
+      where: {
+        identifier: "rajesh@rentde.test",
+        purpose: "EMAIL_VERIFY",
+      },
+    });
+    expect(emailVerificationTokens).toBe(0);
 
     // Verify password reset flow
     const reset = await createPasswordResetToken("rajesh@rentde.test");

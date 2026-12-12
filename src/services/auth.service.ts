@@ -86,8 +86,6 @@ export async function registerOwnerAccount(input: {
 
   const passwordHash = await hashPassword(input.password);
   const workspaceName = input.organizationName?.trim() || `${input.name.trim()}'s Workspace`;
-  const rawVerifyToken = generateSecureToken(24);
-  const hashedVerifyToken = hashToken(rawVerifyToken);
 
   let result: { user: Awaited<ReturnType<typeof prisma.user.create>>; organization: Awaited<ReturnType<typeof prisma.organization.create>> };
   try {
@@ -159,26 +157,60 @@ export async function registerOwnerAccount(input: {
 
       return { user, organization };
     });
-  } catch (error) {
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
-      const target = error.meta?.target;
-      const isEmailConflict =
-        (Array.isArray(target) && target.includes("email")) ||
-        (typeof target === "string" && target.includes("email"));
-      if (isEmailConflict) {
-        throw new ServiceError("An account with this email already exists", 409);
-      }
-    }
-    throw error;
-  }
+
+    const organization = await tx.organization.create({
+      data: {
+        name: workspaceName,
+        slug: slugifyWorkspace(workspaceName),
+        country: "India",
+        currency: "INR",
+        timezone: "Asia/Kolkata",
+        dateFormat: "DD/MM/YYYY",
+        businessEmail: email,
+        businessPhone: input.phone?.trim() || null,
+      },
+    });
+
+    await tx.organizationMember.create({
+      data: {
+        organizationId: organization.id,
+        userId: user.id,
+        role: MemberRole.OWNER,
+        isDefault: true,
+      },
+    });
+
+    await tx.notificationTemplate.createMany({
+      data: DEFAULT_NOTIFICATION_TEMPLATES.map((tpl) => ({
+        organizationId: organization.id,
+        name: tpl.name,
+        type: tpl.type,
+        channel: tpl.channel,
+        subject: tpl.subject,
+        body: tpl.body,
+        isDefault: true,
+        isActive: true,
+      })),
+    });
+
+    await recordAuditLog(
+      {
+        organizationId: organization.id,
+        userId: user.id,
+        action: "OWNER_REGISTERED",
+        entityType: "Organization",
+        entityId: organization.id,
+        summary: `Owner ${user.name} registered and created workspace ${organization.name}`,
+      },
+      tx
+    );
+
+    return { user, organization };
+  });
 
   return {
     user: result.user,
     organization: result.organization,
-    verificationToken: rawVerifyToken,
   };
 }
 
