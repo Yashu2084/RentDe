@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ensureDatabaseAvailable } from "@/lib/prisma";
 import { registerSchema } from "@/lib/validations/auth";
 import { registerOwnerAccount } from "@/services/auth.service";
 import { createUserSession, setSessionCookie } from "@/lib/auth";
@@ -35,6 +36,8 @@ export async function POST(req: NextRequest) {
     }
 
     const parsed = registerSchema.parse(body);
+
+    await ensureDatabaseAvailable();
 
     const { user, organization } = await registerOwnerAccount(parsed);
     const { rawToken, expires } = await createUserSession({

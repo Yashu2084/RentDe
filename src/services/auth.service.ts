@@ -8,7 +8,7 @@ import {
 } from "@/lib/auth";
 import { recordAuditLog } from "@/services/audit.service";
 import { ServiceError } from "@/lib/utils/api-response";
-import { MemberRole, NotificationChannel, NotificationType } from "@prisma/client";
+import { MemberRole, NotificationChannel, NotificationType, Prisma } from "@prisma/client";
 
 function slugifyWorkspace(name: string): string {
   const base = name
@@ -86,83 +86,87 @@ export async function registerOwnerAccount(input: {
 
   const passwordHash = await hashPassword(input.password);
   const workspaceName = input.organizationName?.trim() || `${input.name.trim()}'s Workspace`;
-  const rawVerifyToken = generateSecureToken(24);
-  const hashedVerifyToken = hashToken(rawVerifyToken);
 
-  const result = await prisma.$transaction(async (tx) => {
-    const user = await tx.user.create({
-      data: {
-        name: input.name.trim(),
-        email,
-        phone: input.phone?.trim() || null,
-        passwordHash,
-      },
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const user = await tx.user.create({
+        data: {
+          name: input.name.trim(),
+          email,
+          phone: input.phone?.trim() || null,
+          passwordHash,
+        },
+      });
+
+      const organization = await tx.organization.create({
+        data: {
+          name: workspaceName,
+          slug: slugifyWorkspace(workspaceName),
+          country: "India",
+          currency: "INR",
+          timezone: "Asia/Kolkata",
+          dateFormat: "DD/MM/YYYY",
+          businessEmail: email,
+          businessPhone: input.phone?.trim() || null,
+        },
+      });
+
+      await tx.organizationMember.create({
+        data: {
+          organizationId: organization.id,
+          userId: user.id,
+          role: MemberRole.OWNER,
+          isDefault: true,
+        },
+      });
+
+      await tx.notificationTemplate.createMany({
+        data: DEFAULT_NOTIFICATION_TEMPLATES.map((tpl) => ({
+          organizationId: organization.id,
+          name: tpl.name,
+          type: tpl.type,
+          channel: tpl.channel,
+          subject: tpl.subject,
+          body: tpl.body,
+          isDefault: true,
+          isActive: true,
+        })),
+      });
+
+      await recordAuditLog(
+        {
+          organizationId: organization.id,
+          userId: user.id,
+          action: "OWNER_REGISTERED",
+          entityType: "Organization",
+          entityId: organization.id,
+          summary: `Owner ${user.name} registered and created workspace ${organization.name}`,
+        },
+        tx
+      );
+
+      return { user, organization };
     });
 
-    const organization = await tx.organization.create({
-      data: {
-        name: workspaceName,
-        slug: slugifyWorkspace(workspaceName),
-        country: "India",
-        currency: "INR",
-        timezone: "Asia/Kolkata",
-        dateFormat: "DD/MM/YYYY",
-        businessEmail: email,
-        businessPhone: input.phone?.trim() || null,
-      },
-    });
-
-    await tx.organizationMember.create({
-      data: {
-        organizationId: organization.id,
-        userId: user.id,
-        role: MemberRole.OWNER,
-        isDefault: true,
-      },
-    });
-
-    await tx.notificationTemplate.createMany({
-      data: DEFAULT_NOTIFICATION_TEMPLATES.map((tpl) => ({
-        organizationId: organization.id,
-        name: tpl.name,
-        type: tpl.type,
-        channel: tpl.channel,
-        subject: tpl.subject,
-        body: tpl.body,
-        isDefault: true,
-        isActive: true,
-      })),
-    });
-
-    await tx.verificationToken.create({
-      data: {
-        identifier: email,
-        token: hashedVerifyToken,
-        purpose: "EMAIL_VERIFY",
-        expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-      },
-    });
-
-    await recordAuditLog(
-      {
-        organizationId: organization.id,
-        userId: user.id,
-        action: "OWNER_REGISTERED",
-        entityType: "Organization",
-        entityId: organization.id,
-        summary: `Owner ${user.name} registered and created workspace ${organization.name}`,
-      },
-      tx
-    );
-
-    return { user, organization };
-  });
-
-  return {
-    user: result.user,
-    organization: result.organization,
-    rawVerifyToken,
-  };
+    return {
+      user: result.user,
+      organization: result.organization,
+    };
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      const target = error.meta?.target;
+      const isEmailConflict =
+        (Array.isArray(target) && target.includes("email")) ||
+        (typeof target === "string" && target.includes("email"));
+      if (isEmailConflict) {
+        throw new ServiceError("An account with this email already exists", 409);
+      }
+    }
+    throw error;
+  }
 }
 
 export async function authenticateOwner(emailInput: string, password: string) {
