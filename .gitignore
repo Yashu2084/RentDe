@@ -10,6 +10,8 @@
 
 # Local database & uploads
 /.pglite-data/
+/.local-pg/
+/.tmp-*/
 /storage/
 *.db
 *.log

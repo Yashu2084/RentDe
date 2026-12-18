@@ -1,0 +1,140 @@
+.auth-layout {
+  min-height: 100vh;
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+@media (min-width: 1024px) {
+  .auth-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.auth-brand-panel {
+  display: none;
+  border-right: 1px solid var(--border);
+  background-color: #ffffff;
+  padding: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .auth-brand-panel {
+    grid-column: span 5 / span 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1280px) {
+  .auth-brand-panel {
+    padding: 3.5rem;
+  }
+}
+
+.auth-main {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .auth-main {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .auth-main {
+    grid-column: span 7 / span 7;
+    padding: 3rem 1.5rem;
+  }
+}
+
+.auth-card-wrap {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.auth-mobile-bar {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+  .auth-mobile-bar {
+    display: none;
+  }
+}
+
+.auth-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+@media (min-width: 640px) {
+  .auth-card {
+    padding: 2rem;
+  }
+}
+
+.auth-card-header {
+  margin-bottom: 1.5rem;
+}
+
+.auth-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.auth-card-desc {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--muted-fg);
+}
+
+.auth-card-footer {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted-fg);
+}
+
+.auth-highlights {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.auth-highlight-icon {
+  margin-top: 0.125rem;
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}

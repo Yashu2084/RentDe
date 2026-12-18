@@ -1,0 +1,65 @@
+/* Shared Responsive Form & Content Grids */
+.form-grid-2,
+.form-grid-3,
+.form-grid-4,
+.form-grid-6 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .form-grid-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .sm-col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .sm-col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Mobile 320px-430px overflow prevention */
+@media (max-width: 480px) {
+  .page-header-actions {
+    width: 100%;
+  }
+  .page-header-actions > a,
+  .page-header-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .card-header {
+    padding: 0.875rem 1rem;
+  }
+  .card-content {
+    padding: 1rem;
+  }
+}

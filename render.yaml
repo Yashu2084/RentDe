@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: rentde-web
+    runtime: node
+    plan: free
+    buildCommand: npm install && npx prisma generate
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rentde-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: APP_NAME
+        value: RENTDE
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: APP_CURRENCY
+        value: INR
+      - key: APP_LOCALE
+        value: en-IN
+      - key: STORAGE_DRIVER
+        value: local
+      - key: LOCAL_STORAGE_PATH
+        value: ./storage
+
+databases:
+  - name: rentde-db
+    plan: free

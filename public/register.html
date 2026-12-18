@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | RENTDE</title>
+  <link rel="icon" href="/images/rentde-icon.png" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="auth-layout">
+    <aside class="auth-brand-panel">
+      <div>
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>
+          Back to home
+        </a>
+        <div style="margin-top:2rem;">
+          <a href="/" aria-label="RENTDE Home" class="logo-link">
+            <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-auth" />
+          </a>
+          <p style="margin-top:8px;font-size:12px;font-weight:500;color:#176B52;">
+            Your Properties. Your Income. Under Control.
+          </p>
+        </div>
+        <h2 style="margin-top:2rem;font-size:24px;font-weight:600;letter-spacing:-0.02em;">
+          Rental property management, without the chaos.
+        </h2>
+        <p style="margin-top:12px;font-size:14px;line-height:1.6;color:#737373;">
+          Manage your properties, stay ahead of rent payments, track your income, and keep every tenancy organized from one workspace.
+        </p>
+        <ul class="auth-highlights">
+          <li class="auth-highlight-item">
+            <span class="auth-highlight-icon"><i data-lucide="building-2" style="width:16px;height:16px;"></i></span>
+            <span style="font-size:14px;line-height:1.6;">Organize residential and commercial properties with unit-level occupancy.</span>
+          </li>
+          <li class="auth-highlight-item">
+            <span class="auth-highlight-icon"><i data-lucide="check-circle-2" style="width:16px;height:16px;"></i></span>
+            <span style="font-size:14px;line-height:1.6;">Track paid, partially paid, and overdue rent with downloadable receipts.</span>
+          </li>
+          <li class="auth-highlight-item">
+            <span class="auth-highlight-icon"><i data-lucide="shield-check" style="width:16px;height:16px;"></i></span>
+            <span style="font-size:14px;line-height:1.6;">Isolated owner workspaces with audit logging and secure sessions.</span>
+          </li>
+        </ul>
+      </div>
+      <p style="font-size:12px;color:#737373;">
+        © <span id="auth-year">2026</span> RENTDE · Property Management Workspace
+      </p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card-wrap">
+        <div class="auth-mobile-bar">
+          <a href="/" aria-label="RENTDE Home" class="logo-link">
+            <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-auth" />
+          </a>
+          <a href="/" class="back-link">
+            <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>
+            Home
+          </a>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="auth-card-title">Create your RENTDE account</h1>
+            <p class="auth-card-desc">Set up your owner workspace to organize properties, tenants, and rent.</p>
+          </div>
+
+          <div id="auth-alert" role="alert" class="alert alert-error hidden" style="margin-bottom:1rem;"></div>
+
+          <form id="register-form" class="stack-md" novalidate>
+            <div>
+              <label for="name" class="form-label">Full name</label>
+              <input id="name" required minlength="2" autocomplete="name" placeholder="Rajesh Sharma" class="form-input form-input-lg" />
+              <p id="err-name" class="field-error hidden"></p>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label for="organizationName" class="form-label">Workspace name (optional)</label>
+                <input id="organizationName" placeholder="Sharma Estates" class="form-input form-input-lg" />
+                <p id="err-organizationName" class="field-error hidden"></p>
+              </div>
+              <div>
+                <label for="phone" class="form-label">Mobile number (optional)</label>
+                <input id="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" class="form-input form-input-lg" />
+                <p id="err-phone" class="field-error hidden"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="form-label">Email address</label>
+              <input id="email" type="email" required autocomplete="email" placeholder="rajesh@sharmaestates.in" class="form-input form-input-lg" />
+              <p id="err-email" class="field-error hidden"></p>
+            </div>
+
+            <div>
+              <label for="password" class="form-label">Password (minimum 8 characters)</label>
+              <div class="password-wrapper">
+                <input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a strong password" class="form-input form-input-lg" />
+                <button type="button" class="password-toggle" data-password-toggle="password" aria-label="Show password">
+                  <i data-lucide="eye" data-eye style="width:16px;height:16px;"></i>
+                  <i data-lucide="eye-off" data-eye-off class="hidden" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <p id="err-password" class="field-error hidden"></p>
+            </div>
+
+            <div>
+              <label for="confirmPassword" class="form-label">Confirm password</label>
+              <div class="password-wrapper">
+                <input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter your password" class="form-input form-input-lg" />
+                <button type="button" class="password-toggle" data-password-toggle="confirmPassword" aria-label="Show password">
+                  <i data-lucide="eye" data-eye style="width:16px;height:16px;"></i>
+                  <i data-lucide="eye-off" data-eye-off class="hidden" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <p id="err-confirmPassword" class="field-error hidden"></p>
+            </div>
+
+            <button type="submit" id="register-submit" class="btn btn-primary btn-lg w-full">Create Account</button>
+          </form>
+
+          <div class="auth-card-footer">
+            Already have an account?
+            <a href="/login" style="font-weight:600;color:#176B52;">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/lucide.min.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
