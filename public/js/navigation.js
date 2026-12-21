@@ -104,8 +104,8 @@ export async function initAppShell({ activePath } = {}) {
   shellRoot.innerHTML = `
     <aside class="app-sidebar" id="desktop-sidebar">
       <div class="sidebar-brand-row">
-        <a href="/dashboard" aria-label="RENTDE Home" class="logo-link">
-          <img id="sidebar-logo-img" src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-sidebar" />
+        <a href="/dashboard" aria-label="RentFlow Home" class="logo-link">
+          <img id="sidebar-logo-img" src="/images/rentde-logo.png" alt="RentFlow" class="logo-img logo-sidebar" />
         </a>
         ${
           organization.isDemo
@@ -156,8 +156,8 @@ export async function initAppShell({ activePath } = {}) {
     <div id="mobile-drawer" class="mobile-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <aside class="mobile-drawer-panel">
         <div class="sidebar-brand-row">
-          <a href="/dashboard" aria-label="RENTDE Home" class="logo-link">
-            <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-sidebar" />
+          <a href="/dashboard" aria-label="RentFlow Home" class="logo-link">
+            <img src="/images/rentde-logo.png" alt="RentFlow" class="logo-img logo-sidebar" />
           </a>
           <button type="button" id="mobile-drawer-close" aria-label="Close navigation menu"
             style="border:none;background:transparent;padding:6px;border-radius:6px;color:#737373;">
@@ -193,8 +193,8 @@ export async function initAppShell({ activePath } = {}) {
               <i data-lucide="menu" style="width:20px;height:20px;"></i>
             </button>
 
-            <a href="/dashboard" aria-label="RENTDE Home" class="logo-link mobile-only-flex">
-              <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-mobile-header" />
+            <a href="/dashboard" aria-label="RentFlow Home" class="logo-link mobile-only-flex">
+              <img src="/images/rentde-logo.png" alt="RentFlow" class="logo-img logo-mobile-header" />
             </a>
 
             <form id="desktop-search-form" class="topbar-search-desktop">

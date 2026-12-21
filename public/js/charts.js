@@ -2,7 +2,7 @@ import { formatINR } from "./format.js";
 
 /**
  * Renders responsive grouped or single SVG bar charts with interactive hover tooltips,
- * matching the visual aesthetic of RENTDE's Recharts dashboard visualizations.
+ * matching the visual aesthetic of RentFlow's Recharts dashboard visualizations.
  */
 export function renderGroupedBarChart(container, data, series) {
   if (!container) return;
