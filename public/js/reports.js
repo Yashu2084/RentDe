@@ -95,7 +95,7 @@ async function renderReportsPage() {
     document.getElementById("export-csv").href = `/api/reports?${qs}&format=csv`;
 
     const out = document.getElementById("report-output");
-    out.innerHTML = `<div class="card" style="padding:32px;text-align:center;font-size:14px;color:#737373;">Computing financial report...</div>`;
+    out.innerHTML = `<div class="card" style="padding:32px;text-align:center;font-size:14px;color:var(--muted-fg);">Computing financial report...</div>`;
     try {
       const { report } = await apiGet(`/api/reports?${qs}`);
       const summaryHtml = Object.entries(report.summary || {})
@@ -106,12 +106,12 @@ async function renderReportsPage() {
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">${escapeHtml(report.title)}</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;font-weight:500;color:#176B52;">${summaryHtml}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;font-weight:500;color:var(--primary);">${summaryHtml}</div>
           </div>
           <div class="card-content-flush">
             ${
               report.rows.length === 0
-                ? `<p style="padding:24px;font-size:14px;color:#737373;">No matching records for the selected filters.</p>`
+                ? `<p style="padding:24px;font-size:14px;color:var(--muted-fg);">No matching records for the selected filters.</p>`
                 : `<div class="table-wrapper table-wrapper-flush"><table class="data-table">
                     <thead><tr>${report.columns
                       .map((c) => `<th>${escapeHtml(c)}</th>`)

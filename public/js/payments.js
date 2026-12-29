@@ -53,14 +53,14 @@ async function renderPaymentsList() {
                 ${payments
                   .map(
                     (p) => `<tr>
-                      <td><a href="/payments/${p.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                      <td><a href="/payments/${p.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                         p.receiptNumber
                       )}</a></td>
-                      <td style="color:#737373;">${formatDateIN(p.paymentDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(p.paymentDate)}</td>
                       <td><a href="/tenants/${p.tenant.id}">${escapeHtml(
                         p.tenant.fullName
                       )}</a></td>
-                      <td style="color:#737373;">${escapeHtml(
+                      <td style="color:var(--muted-fg);">${escapeHtml(
                         p.property.name
                       )} · ${escapeHtml(p.unit.unitNumber)}</td>
                       <td>${escapeHtml(p.paymentMethod.replaceAll("_", " "))}</td>
@@ -69,7 +69,7 @@ async function renderPaymentsList() {
                         p.amountReceived
                       )}</td>
                       <td class="text-right">
-                        <a href="/api/payments/${p.id}/receipt" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#4778A8;">
+                        <a href="/api/payments/${p.id}/receipt" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--secondary);">
                           <i data-lucide="download" style="width:14px;height:14px;"></i>PDF
                         </a>
                       </td>
@@ -214,9 +214,9 @@ async function renderNewPayment() {
 
     if (t.openInvoices.length > 0) {
       openBox.innerHTML = `
-        <div style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;font-size:12px;">
+        <div style="border-radius:6px;border:1px solid var(--border);background:var(--surface-muted);padding:12px;font-size:12px;">
           <p style="font-weight:600;">Open Invoices (auto-allocated oldest first):</p>
-          <ul class="stack-sm" style="margin-top:6px;gap:4px;color:#737373;">
+          <ul class="stack-sm" style="margin-top:6px;gap:4px;color:var(--muted-fg);">
             ${t.openInvoices
               .map(
                 (inv) =>
@@ -224,7 +224,7 @@ async function renderNewPayment() {
                     inv.invoiceNumber
                   )} (${escapeHtml(
                     inv.billingPeriodKey
-                  )})</span><span class="tabular-nums" style="font-weight:500;color:#171717;">${formatINR(
+                  )})</span><span class="tabular-nums" style="font-weight:500;color:var(--foreground);">${formatINR(
                     inv.outstandingAmount
                   )}</span></li>`
               )
@@ -232,7 +232,7 @@ async function renderNewPayment() {
           </ul>
         </div>`;
     } else {
-      openBox.innerHTML = `<p style="font-size:12px;color:#737373;">No open invoices for this tenancy — payment will be stored as advance credit and auto-applied to future rent invoices.</p>`;
+      openBox.innerHTML = `<p style="font-size:12px;color:var(--muted-fg);">No open invoices for this tenancy — payment will be stored as advance credit and auto-applied to future rent invoices.</p>`;
     }
   }
 
@@ -309,28 +309,28 @@ async function renderPaymentDetail() {
       </div>
 
       <div class="kpi-grid-4">
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Amount Received</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#176B52;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Amount Received</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--primary);">${formatINR(
           payment.amountReceived
         )}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Payment Date &amp; Method</p><p style="margin-top:4px;font-size:14px;font-weight:600;">${formatDateIN(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Payment Date &amp; Method</p><p style="margin-top:4px;font-size:14px;font-weight:600;">${formatDateIN(
           payment.paymentDate
-        )}</p><p style="margin-top:2px;font-size:12px;color:#737373;">${escapeHtml(
+        )}</p><p style="margin-top:2px;font-size:12px;color:var(--muted-fg);">${escapeHtml(
           payment.paymentMethod.replaceAll("_", " ")
         )}${
           payment.transactionReference
             ? ` · ${escapeHtml(payment.transactionReference)}`
             : ""
         }</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Status</p><div style="margin-top:8px;">${renderStatusBadge(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Status</p><div style="margin-top:8px;">${renderStatusBadge(
           payment.status
         )}</div>${
           payment.reversalReason
-            ? `<p style="margin-top:4px;font-size:12px;color:#B83A3A;">${escapeHtml(
+            ? `<p style="margin-top:4px;font-size:12px;color:var(--danger);">${escapeHtml(
                 payment.reversalReason
               )}</p>`
             : ""
         }</div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Remaining Outstanding</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Remaining Outstanding</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(
           remainingOutstanding
         )}</p></div></div>
       </div>
@@ -340,19 +340,19 @@ async function renderPaymentDetail() {
         <div class="card-content">
           ${
             payment.allocations.length === 0
-              ? `<p style="font-size:14px;color:#737373;">Stored as Advance Credit (${formatINR(
+              ? `<p style="font-size:14px;color:var(--muted-fg);">Stored as Advance Credit (${formatINR(
                   payment.advanceAmount
                 )}).</p>`
               : `<div class="stack-sm" style="font-size:14px;">
                   ${payment.allocations
                     .map(
                       (a) => `
-                    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EAEAEA;padding-bottom:8px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px;">
                       <div>
-                        <a href="/rent/invoices/${a.invoice.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                        <a href="/rent/invoices/${a.invoice.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                           a.invoice.invoiceNumber
                         )}</a>
-                        <span style="margin-left:8px;font-size:12px;color:#737373;">Period ${escapeHtml(
+                        <span style="margin-left:8px;font-size:12px;color:var(--muted-fg);">Period ${escapeHtml(
                           a.invoice.billingPeriodKey
                         )}${a.isReversed ? " · REVERSED" : ""}</span>
                       </div>

@@ -55,7 +55,7 @@ async function renderTenantsList() {
           <option value="VACATING" ${status === "VACATING" ? "selected" : ""}>Vacating</option>
           <option value="VACATED" ${status === "VACATED" ? "selected" : ""}>Vacated</option>
         </select>
-        <button type="submit" class="btn btn-outline btn-md" style="background:#F7F8F7;">Filter</button>
+        <button type="submit" class="btn btn-outline btn-md" style="background:var(--surface-muted);">Filter</button>
       </form>
 
       ${
@@ -73,25 +73,25 @@ async function renderTenantsList() {
                   .map(
                     (t) => `<tr>
                       <td>
-                        <a href="/tenants/${t.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                        <a href="/tenants/${t.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                           t.fullName
                         )}</a>
-                        ${t.email ? `<p style="font-size:12px;color:#737373;">${escapeHtml(t.email)}</p>` : ""}
+                        ${t.email ? `<p style="font-size:12px;color:var(--muted-fg);">${escapeHtml(t.email)}</p>` : ""}
                       </td>
-                      <td style="color:#737373;">${escapeHtml(t.mobileNumber)}</td>
+                      <td style="color:var(--muted-fg);">${escapeHtml(t.mobileNumber)}</td>
                       <td>${
                         t.activeTenancy
                           ? `<a href="/tenancies/${t.activeTenancy.id}">${escapeHtml(
                               t.activeTenancy.property.name
                             )} · Unit ${escapeHtml(t.activeTenancy.unit.unitNumber)}</a>`
-                          : `<span style="font-size:12px;color:#737373;">Unassigned</span>`
+                          : `<span style="font-size:12px;color:var(--muted-fg);">Unassigned</span>`
                       }</td>
                       <td>${renderStatusBadge(t.status)}</td>
                       <td class="text-right tabular-nums" style="font-weight:500;">${
                         t.activeTenancy ? formatINR(t.activeTenancy.monthlyRent) : "—"
                       }</td>
                       <td class="text-right tabular-nums" style="font-weight:500;color:${
-                        t.outstandingBalance > 0 ? "#B83A3A" : "#171717"
+                        t.outstandingBalance > 0 ? "var(--danger)" : "var(--foreground)"
                       };">${formatINR(t.outstandingBalance)}</td>
                     </tr>`
                   )
@@ -422,9 +422,9 @@ async function renderTenantDetail() {
 
       <div class="kpi-grid-4">
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Tenant Status</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Tenant Status</p>
           <div style="margin-top:8px;">${renderStatusBadge(tenant.status)}</div>
-          <p style="margin-top:8px;font-size:12px;color:#737373;">${
+          <p style="margin-top:8px;font-size:12px;color:var(--muted-fg);">${
             currentTenancy
               ? `${escapeHtml(currentTenancy.property.name)} · Unit ${escapeHtml(
                   currentTenancy.unit.unitNumber
@@ -433,31 +433,31 @@ async function renderTenantDetail() {
           }</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Monthly Rent</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Monthly Rent</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${
             currentTenancy ? formatINR(currentTenancy.monthlyRent) : "—"
           }</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Due day: ${
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Due day: ${
             currentTenancy ? `${currentTenancy.rentDueDay}th` : "—"
           }</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Security Deposit Held</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Security Deposit Held</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${
             currentTenancy?.securityDeposit
               ? formatINR(currentTenancy.securityDeposit.heldAmount)
               : "₹0"
           }</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">${
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">${
             currentTenancy?.securityDeposit?.status ?? "N/A"
           }</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Outstanding Balance</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Outstanding Balance</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:${
-            outstandingBalance > 0 ? "#B83A3A" : "#176B52"
+            outstandingBalance > 0 ? "var(--danger)" : "var(--primary)"
           };">${formatINR(outstandingBalance)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">${tenant.rentInvoices.length} total invoices</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">${tenant.rentInvoices.length} total invoices</p>
         </div></div>
       </div>
 
@@ -465,13 +465,13 @@ async function renderTenantDetail() {
         <div class="card">
           <div class="card-header"><h3 class="card-title">Personal &amp; ID Details</h3></div>
           <div class="card-content stack-sm" style="font-size:14px;">
-            <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">ID Type / Reference</span><span style="font-weight:500;">${escapeHtml(
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted-fg);">ID Type / Reference</span><span style="font-weight:500;">${escapeHtml(
               tenant.idType || "—"
             )} ${tenant.idReference ? `(${escapeHtml(tenant.idReference)})` : ""}</span></div>
-            <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Emergency Contact</span><span style="font-weight:500;">${escapeHtml(
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted-fg);">Emergency Contact</span><span style="font-weight:500;">${escapeHtml(
               tenant.emergencyName || "—"
             )} ${tenant.emergencyPhone ? `· ${escapeHtml(tenant.emergencyPhone)}` : ""}</span></div>
-            <div style="display:flex;justify-content:space-between;gap:16px;"><span style="color:#737373;">Permanent Address</span><span style="text-align:right;">${escapeHtml(
+            <div style="display:flex;justify-content:space-between;gap:16px;"><span style="color:var(--muted-fg);">Permanent Address</span><span style="text-align:right;">${escapeHtml(
               tenant.permanentAddress || "—"
             )}</span></div>
           </div>
@@ -482,16 +482,16 @@ async function renderTenantDetail() {
           <div class="card-content stack-sm" style="font-size:14px;">
             ${
               tenant.tenancies.length === 0
-                ? `<p style="color:#737373;">No tenancy history recorded.</p>`
+                ? `<p style="color:var(--muted-fg);">No tenancy history recorded.</p>`
                 : tenant.tenancies
                     .map(
                       (ten) => `
-                    <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid #EAEAEA;padding:12px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid var(--border);padding:12px;">
                       <div>
-                        <a href="/tenancies/${ten.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                        <a href="/tenancies/${ten.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                           ten.property.name
                         )} · Unit ${escapeHtml(ten.unit.unitNumber)}</a>
-                        <p style="font-size:12px;color:#737373;">Move-in: ${formatDateIN(
+                        <p style="font-size:12px;color:var(--muted-fg);">Move-in: ${formatDateIN(
                           ten.moveInDate
                         )}${
                           ten.actualMoveOutDate
@@ -518,19 +518,19 @@ async function renderTenantDetail() {
         <div class="card-content-flush">
           ${
             tenant.payments.length === 0
-              ? `<p style="padding:20px;font-size:14px;color:#737373;">No payments recorded yet.</p>`
+              ? `<p style="padding:20px;font-size:14px;color:var(--muted-fg);">No payments recorded yet.</p>`
               : `<div class="table-wrapper table-wrapper-flush"><table class="data-table">
                   <thead><tr><th>Receipt #</th><th>Date</th><th>Method</th><th>Reference</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
                   <tbody>
                     ${tenant.payments
                       .map(
                         (pay) => `<tr>
-                          <td><a href="/payments/${pay.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                          <td><a href="/payments/${pay.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                             pay.receiptNumber
                           )}</a></td>
-                          <td style="color:#737373;">${formatDateIN(pay.paymentDate)}</td>
+                          <td style="color:var(--muted-fg);">${formatDateIN(pay.paymentDate)}</td>
                           <td>${escapeHtml(pay.paymentMethod)}</td>
-                          <td style="color:#737373;">${escapeHtml(pay.transactionReference || "—")}</td>
+                          <td style="color:var(--muted-fg);">${escapeHtml(pay.transactionReference || "—")}</td>
                           <td>${renderStatusBadge(pay.status)}</td>
                           <td class="text-right tabular-nums" style="font-weight:500;">${formatINR(
                             pay.amountReceived
@@ -549,13 +549,13 @@ async function renderTenantDetail() {
         <div class="card-content stack-sm">
           ${
             activityLogs.length === 0
-              ? `<p style="font-size:14px;color:#737373;">No activity recorded yet.</p>`
+              ? `<p style="font-size:14px;color:var(--muted-fg);">No activity recorded yet.</p>`
               : activityLogs
                   .map(
                     (log) => `
-                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;font-size:12px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:12px;">
                     <span>${escapeHtml(log.summary)}</span>
-                    <span style="flex-shrink:0;color:#737373;">${formatDateTimeIN(log.createdAt)}</span>
+                    <span style="flex-shrink:0;color:var(--muted-fg);">${formatDateTimeIN(log.createdAt)}</span>
                   </div>`
                   )
                   .join("")
@@ -621,7 +621,7 @@ async function renderTenanciesList() {
           <option value="VACATING" ${status === "VACATING" ? "selected" : ""}>Vacating</option>
           <option value="ENDED" ${status === "ENDED" ? "selected" : ""}>Ended</option>
         </select>
-        <button type="submit" class="btn btn-outline btn-md" style="background:#F7F8F7;">Filter</button>
+        <button type="submit" class="btn btn-outline btn-md" style="background:var(--surface-muted);">Filter</button>
       </form>
 
       ${
@@ -637,18 +637,18 @@ async function renderTenanciesList() {
                 ${tenancies
                   .map(
                     (t) => `<tr>
-                      <td><a href="/tenancies/${t.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                      <td><a href="/tenancies/${t.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                         t.tenant.fullName
                       )}</a></td>
                       <td>${escapeHtml(t.property.name)} · Unit ${escapeHtml(
                         t.unit.unitNumber
                       )}</td>
-                      <td style="color:#737373;">${formatDateIN(t.moveInDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(t.moveInDate)}</td>
                       <td>${renderStatusBadge(t.status)}</td>
                       <td class="text-right tabular-nums" style="font-weight:500;">${formatINR(
                         t.monthlyRent
                       )}</td>
-                      <td class="text-right tabular-nums" style="color:#737373;">${formatINR(
+                      <td class="text-right tabular-nums" style="color:var(--muted-fg);">${formatINR(
                         t.securityDeposit?.heldAmount ?? t.securityDepositAmount
                       )}</td>
                     </tr>`
@@ -710,17 +710,17 @@ async function renderTenancyDetail() {
       </div>
 
       <div class="kpi-grid-4">
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Monthly Rent</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(tenancy.monthlyRent)}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Additional Charges</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(tenancy.additionalCharges)}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Security Deposit Held</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(heldDeposit)}</p></div></div>
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Monthly Rent</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(tenancy.monthlyRent)}</p></div></div>
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Additional Charges</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(tenancy.additionalCharges)}</p></div></div>
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Security Deposit Held</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(heldDeposit)}</p></div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;color:#737373;">Deposit Status</p>
+          <p style="font-size:12px;color:var(--muted-fg);">Deposit Status</p>
           <p style="margin-top:4px;font-size:14px;font-weight:600;">${escapeHtml(
             tenancy.securityDeposit?.status ?? "N/A"
           )}</p>
           ${
             tenancy.securityDeposit?.settledDate
-              ? `<p style="margin-top:4px;font-size:12px;color:#737373;">Refunded: ${formatINR(
+              ? `<p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Refunded: ${formatINR(
                   tenancy.securityDeposit.refundedAmount
                 )} · Deducted: ${formatINR(tenancy.securityDeposit.deductedAmount)}</p>`
               : ""
@@ -737,8 +737,8 @@ async function renderTenancyDetail() {
 
                 ${
                   tenancy.status === "UPCOMING"
-                    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:6px;border:1px solid #EAEAEA;padding:16px;">
-                        <div><p style="font-size:14px;font-weight:500;">Confirm Tenant Move-In</p><p style="font-size:12px;color:#737373;">Marks tenancy as Active and unit as Occupied.</p></div>
+                    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:6px;border:1px solid var(--border);padding:16px;">
+                        <div><p style="font-size:14px;font-weight:500;">Confirm Tenant Move-In</p><p style="font-size:12px;color:var(--muted-fg);">Marks tenancy as Active and unit as Occupied.</p></div>
                         <button type="button" id="btn-activate-movein" class="btn btn-primary btn-md">Confirm Move-In</button>
                       </div>`
                     : ""
@@ -746,7 +746,7 @@ async function renderTenancyDetail() {
 
                 ${
                   tenancy.status === "ACTIVE"
-                    ? `<div class="stack-sm" style="border-radius:6px;border:1px solid #EAEAEA;padding:16px;">
+                    ? `<div class="stack-sm" style="border-radius:6px;border:1px solid var(--border);padding:16px;">
                         <p style="font-size:14px;font-weight:500;">Record Move-Out Notice</p>
                         <div class="form-grid-2">
                           <div><label class="form-label">Notice Given Date</label><input type="date" id="noticeDate" value="${today}" class="form-input" /></div>
@@ -759,14 +759,14 @@ async function renderTenancyDetail() {
 
                 ${
                   tenancy.status === "NOTICE_GIVEN"
-                    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:6px;border:1px solid #EAEAEA;padding:16px;">
-                        <div><p style="font-size:14px;font-weight:500;">Mark as Vacating</p><p style="font-size:12px;color:#737373;">Indicates move-out inspection and settlement are underway.</p></div>
+                    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:6px;border:1px solid var(--border);padding:16px;">
+                        <div><p style="font-size:14px;font-weight:500;">Mark as Vacating</p><p style="font-size:12px;color:var(--muted-fg);">Indicates move-out inspection and settlement are underway.</p></div>
                         <button type="button" id="btn-mark-vacating" class="btn btn-outline btn-md">Mark Vacating</button>
                       </div>`
                     : ""
                 }
 
-                <div class="stack-sm" style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:16px;">
+                <div class="stack-sm" style="border-radius:6px;border:1px solid var(--border);background:var(--surface-muted);padding:16px;">
                   <p style="font-size:14px;font-weight:600;">Complete Move-Out &amp; Settle Security Deposit (Held: ${formatINR(heldDeposit)})</p>
                   <div class="form-grid-3">
                     <div><label class="form-label">Actual Move-Out Date</label><input type="date" id="actualMoveOut" value="${today}" class="form-input" /></div>
@@ -785,9 +785,9 @@ async function renderTenancyDetail() {
       <div class="card">
         <div class="card-header"><h3 class="card-title">Related Links</h3></div>
         <div class="card-content" style="display:flex;flex-wrap:wrap;gap:12px;font-size:14px;">
-          <a href="/tenants/${tenancy.tenant.id}" class="btn btn-outline btn-sm" style="color:#176B52;">View Tenant Profile</a>
-          <a href="/properties/${tenancy.property.id}" class="btn btn-outline btn-sm" style="color:#176B52;">View Property Dashboard</a>
-          <a href="/rent-revisions?tenancyId=${tenancy.id}" class="btn btn-outline btn-sm" style="color:#4778A8;">Schedule Rent Revision</a>
+          <a href="/tenants/${tenancy.tenant.id}" class="btn btn-outline btn-sm" style="color:var(--primary);">View Tenant Profile</a>
+          <a href="/properties/${tenancy.property.id}" class="btn btn-outline btn-sm" style="color:var(--primary);">View Property Dashboard</a>
+          <a href="/rent-revisions?tenancyId=${tenancy.id}" class="btn btn-outline btn-sm" style="color:var(--secondary);">Schedule Rent Revision</a>
         </div>
       </div>
     </div>

@@ -58,20 +58,20 @@ async function renderPropertiesList() {
 
       <div class="kpi-grid-4">
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Total Properties</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Total Properties</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${properties.length}</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Portfolio Units</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${totals.occupied} / ${totals.units} <span style="font-size:12px;font-weight:400;color:#737373;">occupied</span></p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Portfolio Units</p>
+          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${totals.occupied} / ${totals.units} <span style="font-size:12px;font-weight:400;color:var(--muted-fg);">occupied</span></p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Expected Monthly Rent</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#176B52;">${formatINR(totals.expected)}</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Expected Monthly Rent</p>
+          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--primary);">${formatINR(totals.expected)}</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Outstanding Rent</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#B83A3A;">${formatINR(totals.outstanding)}</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Outstanding Rent</p>
+          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--danger);">${formatINR(totals.outstanding)}</p>
         </div></div>
       </div>
 
@@ -89,7 +89,7 @@ async function renderPropertiesList() {
           <option value="HOSTEL" ${type === "HOSTEL" ? "selected" : ""}>Hostel</option>
           <option value="OTHER" ${type === "OTHER" ? "selected" : ""}>Other</option>
         </select>
-        <button type="submit" class="btn btn-outline btn-md" style="background:#F7F8F7;">Filter</button>
+        <button type="submit" class="btn btn-outline btn-md" style="background:var(--surface-muted);">Filter</button>
       </form>
 
       ${
@@ -110,10 +110,10 @@ async function renderPropertiesList() {
                     <div class="card-content stack-md">
                       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
                         <div>
-                          <a href="/properties/${property.id}" style="font-size:16px;font-weight:600;color:#171717;">${escapeHtml(
+                          <a href="/properties/${property.id}" style="font-size:16px;font-weight:600;color:var(--foreground);">${escapeHtml(
                             property.name
                           )}</a>
-                          <p style="margin-top:4px;display:flex;align-items:center;gap:4px;font-size:12px;color:#737373;">
+                          <p style="margin-top:4px;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted-fg);">
                             <i data-lucide="map-pin" style="width:14px;height:14px;flex-shrink:0;"></i>
                             ${escapeHtml(property.city)}, ${escapeHtml(
                               property.state
@@ -123,36 +123,36 @@ async function renderPropertiesList() {
                         ${renderBadge(property.propertyType.replaceAll("_", " "), "neutral")}
                       </div>
 
-                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;text-align:center;">
-                        <div><p style="font-size:11px;color:#737373;">Units</p><p class="tabular-nums" style="font-size:14px;font-weight:600;">${
+                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:6px;border:1px solid var(--border);background:var(--surface-muted);padding:12px;text-align:center;">
+                        <div><p style="font-size:11px;color:var(--muted-fg);">Units</p><p class="tabular-nums" style="font-size:14px;font-weight:600;">${
                           property.metrics.totalUnits
                         }</p></div>
-                        <div><p style="font-size:11px;color:#737373;">Occupied</p><p class="tabular-nums" style="font-size:14px;font-weight:600;color:#176B52;">${
+                        <div><p style="font-size:11px;color:var(--muted-fg);">Occupied</p><p class="tabular-nums" style="font-size:14px;font-weight:600;color:var(--primary);">${
                           property.metrics.occupiedUnits
                         } (${property.metrics.occupancyRate}%)</p></div>
-                        <div><p style="font-size:11px;color:#737373;">Vacant</p><p class="tabular-nums" style="font-size:14px;font-weight:600;">${
+                        <div><p style="font-size:11px;color:var(--muted-fg);">Vacant</p><p class="tabular-nums" style="font-size:14px;font-weight:600;">${
                           property.metrics.vacantUnits
                         }</p></div>
                       </div>
 
                       <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
                         <div>
-                          <p style="color:#737373;">Monthly Expected</p>
+                          <p style="color:var(--muted-fg);">Monthly Expected</p>
                           <p class="tabular-nums" style="font-weight:600;">${formatINR(
                             property.metrics.expectedMonthlyRent
                           )}</p>
                         </div>
                         <div style="text-align:right;">
-                          <p style="color:#737373;">Outstanding</p>
+                          <p style="color:var(--muted-fg);">Outstanding</p>
                           <p class="tabular-nums" style="font-weight:600;color:${
-                            property.metrics.outstandingRent > 0 ? "#B83A3A" : "#171717"
+                            property.metrics.outstandingRent > 0 ? "var(--danger)" : "var(--foreground)"
                           };">${formatINR(property.metrics.outstandingRent)}</p>
                         </div>
                       </div>
 
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #EAEAEA;padding-top:12px;">
-                        <a href="/properties/${property.id}/units" style="font-size:12px;font-weight:500;color:#4778A8;">Manage Units</a>
-                        <a href="/properties/${property.id}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#176B52;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px;">
+                        <a href="/properties/${property.id}/units" style="font-size:12px;font-weight:500;color:var(--secondary);">Manage Units</a>
+                        <a href="/properties/${property.id}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--primary);">
                           Property Dashboard <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
                         </a>
                       </div>
@@ -335,31 +335,31 @@ async function renderPropertyDetail() {
 
       <div class="kpi-grid-4">
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Occupancy</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Occupancy</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${metrics.occupancyRate}%</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">${metrics.occupiedUnits} occupied · ${metrics.vacantUnits} vacant · ${metrics.maintenanceUnits} maint.</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">${metrics.occupiedUnits} occupied · ${metrics.vacantUnits} vacant · ${metrics.maintenanceUnits} maint.</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Expected Monthly Rent</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Expected Monthly Rent</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${formatINR(metrics.expectedMonthlyRent)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Across ${currentTenants.length} active tenancies</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Across ${currentTenants.length} active tenancies</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Collected Rental Income</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#176B52;">${formatINR(metrics.collectedRentalIncome)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Outstanding: ${formatINR(metrics.outstandingRent)}</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Collected Rental Income</p>
+          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--primary);">${formatINR(metrics.collectedRentalIncome)}</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Outstanding: ${formatINR(metrics.outstandingRent)}</p>
         </div></div>
         <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Property Expenses</p>
+          <p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Property Expenses</p>
           <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${formatINR(metrics.totalExpenses)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">${property.expenses.length} recent expense entries</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">${property.expenses.length} recent expense entries</p>
         </div></div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">Rental Units (${property.units.length})</h3>
-          <a href="/properties/${property.id}/units" style="font-size:12px;font-weight:500;color:#176B52;">Add / Edit Units</a>
+          <a href="/properties/${property.id}/units" style="font-size:12px;font-weight:500;color:var(--primary);">Add / Edit Units</a>
         </div>
         <div class="card-content-flush">
           ${
@@ -378,15 +378,15 @@ async function renderPropertyDetail() {
                         const activeTen = u.tenancies?.[0];
                         return `<tr>
                           <td style="font-weight:500;">${escapeHtml(u.unitNumber)}</td>
-                          <td style="color:#737373;">${escapeHtml(u.floor)}</td>
-                          <td style="color:#737373;">${escapeHtml(u.unitType)}</td>
+                          <td style="color:var(--muted-fg);">${escapeHtml(u.floor)}</td>
+                          <td style="color:var(--muted-fg);">${escapeHtml(u.unitType)}</td>
                           <td>${renderStatusBadge(u.status)}</td>
                           <td>${
                             activeTen
-                              ? `<a href="/tenants/${activeTen.tenant.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                              ? `<a href="/tenants/${activeTen.tenant.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                                   activeTen.tenant.fullName
                                 )}</a>`
-                              : `<span style="font-size:12px;color:#737373;">—</span>`
+                              : `<span style="font-size:12px;color:var(--muted-fg);">—</span>`
                           }</td>
                           <td class="text-right tabular-nums" style="font-weight:500;">${formatINR(
                             u.defaultRent
@@ -405,18 +405,18 @@ async function renderPropertyDetail() {
         <div class="card-content-flush">
           ${
             currentTenants.length === 0
-              ? `<p style="padding:20px;font-size:14px;color:#737373;">No active tenants assigned to this property yet.</p>`
+              ? `<p style="padding:20px;font-size:14px;color:var(--muted-fg);">No active tenants assigned to this property yet.</p>`
               : `<div class="table-wrapper table-wrapper-flush"><table class="data-table">
                   <thead><tr><th>Tenant</th><th>Unit</th><th>Move-in Date</th><th>Status</th><th class="text-right">Monthly Rent</th></tr></thead>
                   <tbody>
                     ${currentTenants
                       .map(
                         (t) => `<tr>
-                          <td><a href="/tenants/${t.tenant.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                          <td><a href="/tenants/${t.tenant.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                             t.tenant.fullName
                           )}</a></td>
                           <td>${escapeHtml(t.unit.unitNumber)}</td>
-                          <td style="color:#737373;">${formatDateIN(t.moveInDate)}</td>
+                          <td style="color:var(--muted-fg);">${formatDateIN(t.moveInDate)}</td>
                           <td>${renderStatusBadge(t.status)}</td>
                           <td class="text-right tabular-nums" style="font-weight:500;">${formatINR(
                             t.monthlyRent
@@ -537,7 +537,7 @@ async function renderPropertyUnits() {
       `All Units (${filtered.length})`;
     const wrap = document.getElementById("units-table-wrap");
     if (filtered.length === 0) {
-      wrap.innerHTML = `<p style="padding:20px;font-size:14px;color:#737373;">No units match the selected filter.</p>`;
+      wrap.innerHTML = `<p style="padding:20px;font-size:14px;color:var(--muted-fg);">No units match the selected filter.</p>`;
       return;
     }
 
@@ -551,11 +551,11 @@ async function renderPropertyUnits() {
                 const tName = u.tenancies?.[0]?.tenant?.fullName || null;
                 return `<tr>
                   <td style="font-weight:500;">${escapeHtml(u.unitNumber)}</td>
-                  <td style="color:#737373;">${escapeHtml(u.floor)}</td>
-                  <td style="color:#737373;">${escapeHtml(u.unitType)}</td>
-                  <td>${tName ? escapeHtml(tName) : `<span style="font-size:12px;color:#737373;">Vacant</span>`}</td>
+                  <td style="color:var(--muted-fg);">${escapeHtml(u.floor)}</td>
+                  <td style="color:var(--muted-fg);">${escapeHtml(u.unitType)}</td>
+                  <td>${tName ? escapeHtml(tName) : `<span style="font-size:12px;color:var(--muted-fg);">Vacant</span>`}</td>
                   <td class="text-right tabular-nums" style="font-weight:500;">${formatINR(u.defaultRent)}</td>
-                  <td class="text-right tabular-nums" style="color:#737373;">${formatINR(u.defaultDeposit)}</td>
+                  <td class="text-right tabular-nums" style="color:var(--muted-fg);">${formatINR(u.defaultDeposit)}</td>
                   <td>${renderStatusBadge(u.status)}</td>
                   <td>
                     <select class="form-select js-unit-status" data-unit-id="${u.id}" style="height:32px;width:9rem;font-size:12px;">

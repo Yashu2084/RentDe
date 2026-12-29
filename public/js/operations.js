@@ -142,18 +142,18 @@ async function renderNotificationsPage() {
           ${templates
             .map(
               (tpl) => `
-            <div style="border-radius:6px;border:1px solid #EAEAEA;padding:12px;font-size:12px;" class="stack-sm">
+            <div style="border-radius:6px;border:1px solid var(--border);padding:12px;font-size:12px;" class="stack-sm">
               <div style="display:flex;align-items:center;justify-content:space-between;">
                 <div style="font-weight:600;">${escapeHtml(tpl.name)} ${renderBadge(
                   tpl.channel,
                   "info"
                 )}</div>
                 <div style="display:flex;gap:8px;">
-                  <button type="button" class="js-load-tpl" data-tpl-id="${tpl.id}" style="border:none;background:none;color:#176B52;font-weight:500;">Load into Composer</button>
-                  <button type="button" class="js-edit-tpl" data-tpl-id="${tpl.id}" style="border:none;background:none;color:#4778A8;font-weight:500;">Edit</button>
+                  <button type="button" class="js-load-tpl" data-tpl-id="${tpl.id}" style="border:none;background:none;color:var(--primary);font-weight:500;">Load into Composer</button>
+                  <button type="button" class="js-edit-tpl" data-tpl-id="${tpl.id}" style="border:none;background:none;color:var(--secondary);font-weight:500;">Edit</button>
                 </div>
               </div>
-              <p class="js-tpl-body" data-tpl-id="${tpl.id}" style="color:#737373;">${escapeHtml(
+              <p class="js-tpl-body" data-tpl-id="${tpl.id}" style="color:var(--muted-fg);">${escapeHtml(
                 tpl.body
               )}</p>
               <div class="js-tpl-editor hidden stack-sm" data-tpl-id="${tpl.id}">
@@ -185,7 +185,7 @@ async function renderNotificationsPage() {
                   ${notifications
                     .map(
                       (n) => `
-                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid #EAEAEA;padding-bottom:12px;font-size:12px;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding-bottom:12px;font-size:12px;">
                       <div class="stack-sm" style="gap:2px;">
                         <div style="display:flex;align-items:center;gap:8px;">
                           <span style="font-weight:600;">${escapeHtml(n.recipientName)}</span>
@@ -193,9 +193,9 @@ async function renderNotificationsPage() {
                           ${renderStatusBadge(n.status)}
                         </div>
                         <p>${escapeHtml(n.message)}</p>
-                        ${n.errorMessage ? `<p style="color:#B83A3A;">${escapeHtml(n.errorMessage)}</p>` : ""}
+                        ${n.errorMessage ? `<p style="color:var(--danger);">${escapeHtml(n.errorMessage)}</p>` : ""}
                       </div>
-                      <span style="color:#737373;">${formatDateTimeIN(
+                      <span style="color:var(--muted-fg);">${formatDateTimeIN(
                         n.sentAt ?? n.scheduledFor ?? n.createdAt
                       )}</span>
                     </div>`
@@ -414,15 +414,15 @@ async function renderDocumentsPage() {
                     (d) => `<tr>
                       <td style="font-weight:500;">${escapeHtml(d.name)}</td>
                       <td>${renderBadge(d.category.replaceAll("_", " "), "neutral")}</td>
-                      <td style="font-size:12px;color:#737373;">${escapeHtml(
+                      <td style="font-size:12px;color:var(--muted-fg);">${escapeHtml(
                         [d.property?.name, d.tenant?.fullName]
                           .filter(Boolean)
                           .join(" · ") || "—"
                       )}</td>
-                      <td style="color:#737373;">${formatDateIN(d.createdAt)}</td>
-                      <td style="color:#737373;">${formatDateIN(d.expiryDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(d.createdAt)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(d.expiryDate)}</td>
                       <td class="text-right">
-                        <a href="${d.downloadUrl}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#176B52;">
+                        <a href="${d.downloadUrl}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--primary);">
                           <i data-lucide="download" style="width:14px;height:14px;"></i>Download
                         </a>
                       </td>
@@ -557,7 +557,7 @@ async function renderMaintenancePage() {
 
       ${
         tickets.length === 0
-          ? `<div class="card" style="border-style:dashed;padding:32px;text-align:center;font-size:14px;color:#737373;">No maintenance requests logged yet.</div>`
+          ? `<div class="card" style="border-style:dashed;padding:32px;text-align:center;font-size:14px;color:var(--muted-fg);">No maintenance requests logged yet.</div>`
           : `<div class="table-wrapper"><table class="data-table">
               <thead><tr><th>Issue</th><th>Property · Unit</th><th>Priority</th><th>Assigned</th><th class="text-right">Est. Cost</th><th>Reported</th><th>Status</th><th>Update</th></tr></thead>
               <tbody>
@@ -566,20 +566,20 @@ async function renderMaintenancePage() {
                     (t) => `<tr>
                       <td><p style="font-weight:500;">${escapeHtml(
                         t.title
-                      )}</p><p style="font-size:12px;color:#737373;">${escapeHtml(
+                      )}</p><p style="font-size:12px;color:var(--muted-fg);">${escapeHtml(
                         t.description
                       )}</p></td>
-                      <td style="color:#737373;">${escapeHtml(t.property.name)}${
+                      <td style="color:var(--muted-fg);">${escapeHtml(t.property.name)}${
                         t.unit ? ` · ${escapeHtml(t.unit.unitNumber)}` : ""
                       }</td>
                       <td>${renderStatusBadge(t.priority)}</td>
-                      <td style="color:#737373;">${escapeHtml(
+                      <td style="color:var(--muted-fg);">${escapeHtml(
                         t.assignedTo || "Unassigned"
                       )}</td>
                       <td class="text-right tabular-nums">${
                         t.estimatedCost ? formatINR(t.estimatedCost) : "—"
                       }</td>
-                      <td style="color:#737373;">${formatDateIN(t.reportedAt)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(t.reportedAt)}</td>
                       <td>${renderStatusBadge(t.status)}</td>
                       <td>
                         <select class="form-select js-maint-status" data-ticket-id="${t.id}" style="height:32px;width:9rem;font-size:12px;">
@@ -674,13 +674,13 @@ async function renderExpensesPage() {
       </div>
 
       <div class="grid-3col">
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:#737373;">Total Rental Income</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#176B52;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Total Rental Income</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--primary);">${formatINR(
           totals.totalIncome
         )}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:#737373;">Total Property Expenses</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#B83A3A;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Total Property Expenses</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:var(--danger);">${formatINR(
           totals.totalExpenses
         )}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:#737373;">Net Operating Income (NOI)</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;font-weight:500;color:var(--muted-fg);">Net Operating Income (NOI)</p><p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${formatINR(
           totals.netOperatingIncome
         )}</p></div></div>
       </div>
@@ -733,19 +733,19 @@ async function renderExpensesPage() {
 
       ${
         expenses.length === 0
-          ? `<div class="card" style="border-style:dashed;padding:32px;text-align:center;font-size:14px;color:#737373;">No property expenses recorded yet.</div>`
+          ? `<div class="card" style="border-style:dashed;padding:32px;text-align:center;font-size:14px;color:var(--muted-fg);">No property expenses recorded yet.</div>`
           : `<div class="table-wrapper"><table class="data-table">
               <thead><tr><th>Date</th><th>Property</th><th>Category</th><th>Vendor</th><th>Description</th><th class="text-right">Amount</th></tr></thead>
               <tbody>
                 ${expenses
                   .map(
                     (e) => `<tr>
-                      <td style="color:#737373;">${formatDateIN(e.expenseDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(e.expenseDate)}</td>
                       <td style="font-weight:500;">${escapeHtml(e.property.name)}</td>
                       <td>${escapeHtml(e.category.replaceAll("_", " "))}</td>
-                      <td style="color:#737373;">${escapeHtml(e.vendorName || "—")}</td>
+                      <td style="color:var(--muted-fg);">${escapeHtml(e.vendorName || "—")}</td>
                       <td>${escapeHtml(e.description)}</td>
-                      <td class="text-right tabular-nums" style="font-weight:600;color:#B83A3A;">${formatINR(
+                      <td class="text-right tabular-nums" style="font-weight:600;color:var(--danger);">${formatINR(
                         e.amount
                       )}</td>
                     </tr>`

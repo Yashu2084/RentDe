@@ -8,7 +8,7 @@ export function renderGroupedBarChart(container, data, series) {
   if (!container) return;
   if (!data || data.length === 0) {
     container.innerHTML =
-      '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#737373;">No chart data available.</div>';
+      '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted-fg);">No chart data available.</div>';
     return;
   }
 
@@ -33,14 +33,14 @@ export function renderGroupedBarChart(container, data, series) {
   for (let i = 0; i <= ticks; i++) {
     const val = (maxVal / ticks) * i;
     const y = pad.top + plotH - (val / maxVal) * plotH;
-    gridLines += `<line x1="${pad.left}" y1="${y}" x2="${width - pad.right}" y2="${y}" stroke="#EAEAEA" stroke-dasharray="3 3" />`;
+    gridLines += `<line x1="${pad.left}" y1="${y}" x2="${width - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
     const shortVal =
       val >= 100000
         ? `₹${(val / 100000).toFixed(1)}L`
         : val >= 1000
           ? `₹${Math.round(val / 1000)}k`
           : `₹${Math.round(val)}`;
-    yLabels += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#737373">${shortVal}</text>`;
+    yLabels += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted-fg)">${shortVal}</text>`;
   }
 
   const groupW = plotW / data.length;
@@ -66,27 +66,27 @@ export function renderGroupedBarChart(container, data, series) {
       const label = row.month || row.property || "";
 
       barsSvg += `<rect
-        class="chart-bar"
+        class="chart-bar animate-bar-grow"
         x="${x}" y="${y}" width="${barW}" height="${barH}"
         rx="4" ry="4"
         fill="${s.color}"
         data-label="${label}"
         data-series="${s.name}"
         data-value="${val}"
-        style="cursor:pointer;transition:opacity 120ms ease;"
+        style="cursor:pointer;transition:opacity 120ms ease;animation-delay:${idx * 45}ms;"
       />`;
     });
 
     const rawXLabel = String(row.month || row.property || "");
     const xLabel =
       rawXLabel.length > 14 ? `${rawXLabel.slice(0, 12)}…` : rawXLabel;
-    xLabels += `<text x="${cx}" y="${pad.top + plotH + 18}" text-anchor="middle" font-size="11" fill="#737373">${xLabel}</text>`;
+    xLabels += `<text x="${cx}" y="${pad.top + plotH + 18}" text-anchor="middle" font-size="11" fill="var(--muted-fg)">${xLabel}</text>`;
   });
 
   const legendHtml = series
     .map(
       (s) =>
-        `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#737373;">
+        `<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted-fg);">
           <span style="width:10px;height:10px;border-radius:2px;background:${s.color};display:inline-block;"></span>
           ${s.name}
         </span>`

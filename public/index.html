@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RENTDE — Rental Property Management, Without the Chaos.</title>
-  <meta name="description" content="RENTDE is a modern rental property management platform for landlords and property managers. Manage properties, tenants, rent tracking, revisions, and rental income from one centralized dashboard." />
+  <title>RENTDE — Your Properties. Your Income. Under Control.</title>
+  <meta name="description" content="RENTDE is a modern rental property management platform for landlords and property managers. Manage properties, tenants, rent tracking, revisions, and rental income from one organised workspace." />
   <meta property="og:title" content="RENTDE — Your Properties. Your Income. Under Control." />
-  <meta property="og:description" content="Manage your properties, stay ahead of rent payments, track your income and keep every tenancy organized — all from one simple platform." />
+  <meta property="og:description" content="Manage properties, tenants and rental income from one beautifully organised workspace." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RENTDE" />
   <meta property="og:image" content="/images/rentde-og.jpg" />
   <link rel="icon" href="/images/rentde-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/global.css" />
   <link rel="stylesheet" href="/css/components.css" />
@@ -18,7 +21,7 @@
   <link rel="stylesheet" href="/css/responsive.css" />
 </head>
 <body>
-  <div style="min-height:100vh;background:#FFFFFF;color:#171717;">
+  <div style="min-height:100vh;background-color:var(--bg);color:var(--foreground);">
     <!-- Navbar -->
     <header id="landing-header" class="landing-header">
       <div class="container-max landing-header-inner">
@@ -31,15 +34,14 @@
           <a href="/#features" class="landing-nav-link">Features</a>
           <a href="/#how-it-works" class="landing-nav-link">How It Works</a>
           <a href="/#solutions" class="landing-nav-link">Solutions</a>
-          <a href="/#pricing" class="landing-nav-link">Pricing</a>
           <a href="/#contact" class="landing-nav-link">Contact</a>
         </nav>
 
         <div class="landing-actions-desktop">
           <a href="/login" class="btn btn-ghost btn-md">Sign In</a>
           <a href="/register" class="btn btn-primary btn-md">
-            Get Started
-            <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Create Account
+            <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -56,13 +58,12 @@
           <a href="/#features" class="landing-mobile-link">Features</a>
           <a href="/#how-it-works" class="landing-mobile-link">How It Works</a>
           <a href="/#solutions" class="landing-mobile-link">Solutions</a>
-          <a href="/#pricing" class="landing-mobile-link">Pricing</a>
           <a href="/#contact" class="landing-mobile-link">Contact</a>
           <div class="landing-mobile-cta">
             <a href="/login" class="btn btn-outline btn-lg">Sign In</a>
             <a href="/register" class="btn btn-primary btn-lg">
-              Get Started
-              <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Create Account
+              <i data-lucide="arrow-right" style="width:15px;height:15px;" aria-hidden="true"></i>
             </a>
           </div>
         </nav>
@@ -70,236 +71,111 @@
     </header>
 
     <main>
-      <!-- 1. Hero Section -->
+      <!-- Hero Section -->
       <section id="home" class="section-hero">
         <div class="container-max">
           <div class="hero-grid">
             <div class="hero-copy">
               <div class="reveal">
-                <div class="hero-pill">
-                  <i data-lucide="layers" style="width:14px;height:14px;flex-shrink:0;" aria-hidden="true"></i>
-                  <span>Your Properties. Your Income. Under Control.</span>
-                </div>
+                <span class="hero-kicker">
+                  <i data-lucide="building-2" style="width:14px;height:14px;flex-shrink:0;" aria-hidden="true"></i>
+                  <span>Rental Property Management</span>
+                </span>
 
                 <h1 class="hero-h1">
-                  Rental Property Management, Without the Chaos.
+                  Your properties.<br />
+                  Your income.<br />
+                  Under control.
                 </h1>
 
                 <p class="hero-lead">
-                  Manage your properties, stay ahead of rent payments, track your
-                  income and keep every tenancy organized — all from one simple
-                  platform.
+                  Manage properties, tenants and rental income from one beautifully organised workspace.
                 </p>
 
                 <div class="hero-cta-row">
-                  <a href="/register" class="btn btn-primary btn-lg" style="min-height:44px;padding:0.625rem 1.25rem;">
-                    Get Started Free
+                  <a href="/register" class="btn btn-primary btn-lg" style="min-height:46px;padding:0.75rem 1.5rem;">
+                    Get Started
                     <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
                   </a>
-                  <a href="/#features" class="btn btn-outline btn-lg" style="min-height:44px;padding:0.625rem 1.25rem;">
+                  <a href="/#features" class="btn btn-outline btn-lg" style="min-height:46px;padding:0.75rem 1.5rem;">
                     Explore Features
                   </a>
                 </div>
 
-                <div class="hero-footnote">
-                  <i data-lucide="check-circle-2" style="width:16px;height:16px;color:#176B52;flex-shrink:0;margin-top:2px;" aria-hidden="true"></i>
-                  <span>Everything you need to manage your rental portfolio in one place.</span>
+                <div class="hero-meta-strip">
+                  <div>
+                    <p class="hero-meta-label">Portfolio</p>
+                    <p class="hero-meta-value">Units &amp; Properties</p>
+                  </div>
+                  <div>
+                    <p class="hero-meta-label">Ledger</p>
+                    <p class="hero-meta-value">Invoices &amp; Receipts</p>
+                  </div>
+                  <div>
+                    <p class="hero-meta-label">Tenancies</p>
+                    <p class="hero-meta-value">Agreements &amp; Dates</p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="hero-preview-col">
+            <div class="hero-visual">
               <div class="reveal" data-delay="100">
-                <div class="preview-window">
-                  <div class="preview-chrome">
-                    <div style="display:flex;align-items:center;gap:0.5rem;">
-                      <div class="preview-dots" aria-hidden="true">
-                        <span class="preview-dot"></span>
-                        <span class="preview-dot"></span>
-                        <span class="preview-dot"></span>
+                <div class="hero-composition is-layered">
+                  <div class="hero-photo-frame">
+                    <img
+                      src="/images/property-interior.jpg"
+                      alt="Sunlit modern residential apartment interior managed with RENTDE"
+                      class="hero-photo-img"
+                    />
+                    <div class="hero-photo-caption">
+                      <i data-lucide="map-pin" style="width:13px;height:13px;color:var(--sage);" aria-hidden="true"></i>
+                      <span>Residential &amp; Commercial Portfolios</span>
+                    </div>
+                  </div>
+
+                  <div class="preview-window">
+                    <div class="preview-chrome">
+                      <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <div class="preview-dots" aria-hidden="true">
+                          <span class="preview-dot"></span>
+                          <span class="preview-dot"></span>
+                          <span class="preview-dot"></span>
+                        </div>
+                        <span style="margin-left:4px;font-size:12px;font-weight:600;color:var(--foreground);">
+                          Owner Dashboard
+                        </span>
                       </div>
-                      <span style="margin-left:4px;font-size:12px;font-weight:600;color:#171717;">
-                        Owner Dashboard
+                      <span class="badge badge-neutral" style="font-size:10px;">
+                        Illustrative Sample Data
                       </span>
                     </div>
-                    <span style="border-radius:4px;border:1px solid #EAEAEA;background:#fff;padding:2px 8px;font-size:10px;font-weight:500;color:#737373;">
-                      Illustrative Sample Data
-                    </span>
-                  </div>
 
-                  <div class="preview-body">
-                    <div class="preview-kpi-grid">
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;color:#737373;">
-                          <span style="font-size:11px;font-weight:500;">Rental Income</span>
-                          <i data-lucide="indian-rupee" style="width:14px;height:14px;color:#176B52;" aria-hidden="true"></i>
-                        </div>
-                        <p class="tabular-nums" style="margin-top:6px;font-size:17px;font-weight:600;color:#171717;">₹3,42,000</p>
-                        <p style="margin-top:2px;font-size:10px;font-weight:500;color:#176B52;">92.3% collected</p>
-                      </div>
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;color:#737373;">
-                          <span style="font-size:11px;font-weight:500;">Properties</span>
-                          <i data-lucide="building-2" style="width:14px;height:14px;color:#4778A8;" aria-hidden="true"></i>
-                        </div>
-                        <p class="tabular-nums" style="margin-top:6px;font-size:17px;font-weight:600;color:#171717;">6</p>
-                        <p style="margin-top:2px;font-size:10px;color:#737373;">24 total units</p>
-                      </div>
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;color:#737373;">
-                          <span style="font-size:11px;font-weight:500;">Active Tenants</span>
-                          <i data-lucide="users" style="width:14px;height:14px;color:#176B52;" aria-hidden="true"></i>
-                        </div>
-                        <p class="tabular-nums" style="margin-top:6px;font-size:17px;font-weight:600;color:#171717;">21</p>
-                        <p style="margin-top:2px;font-size:10px;color:#737373;">87.5% occupied</p>
-                      </div>
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;color:#737373;">
-                          <span style="font-size:11px;font-weight:500;">Pending Rent</span>
-                          <i data-lucide="clock" style="width:14px;height:14px;color:#9C6514;" aria-hidden="true"></i>
-                        </div>
-                        <p class="tabular-nums" style="margin-top:6px;font-size:17px;font-weight:600;color:#9C6514;">₹28,500</p>
-                        <p style="margin-top:2px;font-size:10px;color:#737373;">3 open balances</p>
-                      </div>
-                    </div>
-
-                    <div style="border-radius:8px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:14px;">
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                        <div>
-                          <p style="font-size:12px;font-weight:600;color:#171717;">Monthly Rental Income</p>
-                          <p style="font-size:11px;color:#737373;">Expected vs collected across active units</p>
-                        </div>
-                        <div style="display:flex;align-items:center;gap:12px;font-size:10px;font-weight:500;color:#737373;">
-                          <span style="display:inline-flex;align-items:center;gap:4px;">
-                            <span style="width:8px;height:8px;border-radius:2px;background:#4778A8;display:inline-block;"></span>
-                            Expected
-                          </span>
-                          <span style="display:inline-flex;align-items:center;gap:4px;">
-                            <span style="width:8px;height:8px;border-radius:2px;background:#176B52;display:inline-block;"></span>
-                            Collected
-                          </span>
-                        </div>
-                      </div>
-
-                      <div class="preview-chart-bars">
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:76%;background:rgba(71,120,168,0.8);animation-delay:0ms;" title="Jul Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:72%;background:#176B52;animation-delay:40ms;" title="Jul Collected (₹2.90L)"></div>
+                    <div class="preview-body">
+                      <div class="preview-kpi-grid">
+                        <div class="preview-kpi-box">
+                          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--muted-fg);">
+                            <span style="font-size:11px;font-weight:600;">Monthly Income</span>
+                            <i data-lucide="indian-rupee" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
                           </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Jul</span>
+                          <p class="tabular-nums" style="margin-top:6px;font-size:18px;font-weight:700;color:var(--foreground);">₹3,42,000</p>
+                          <p style="margin-top:2px;font-size:11px;font-weight:500;color:var(--success);">92.3% collected</p>
                         </div>
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:80%;background:rgba(71,120,168,0.8);animation-delay:60ms;" title="Aug Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:77%;background:#176B52;animation-delay:100ms;" title="Aug Collected (₹3.05L)"></div>
+                        <div class="preview-kpi-box">
+                          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--muted-fg);">
+                            <span style="font-size:11px;font-weight:600;">Occupancy Rate</span>
+                            <i data-lucide="building-2" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
                           </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Aug</span>
+                          <p class="tabular-nums" style="margin-top:6px;font-size:18px;font-weight:700;color:var(--foreground);">91.7%</p>
+                          <p style="margin-top:2px;font-size:11px;color:var(--muted-fg);">22 of 24 units</p>
                         </div>
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:84%;background:rgba(71,120,168,0.8);animation-delay:120ms;" title="Sep Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:81%;background:#176B52;animation-delay:160ms;" title="Sep Collected (₹3.18L)"></div>
+                        <div class="preview-kpi-box">
+                          <div style="display:flex;align-items:center;justify-content:space-between;color:var(--muted-fg);">
+                            <span style="font-size:11px;font-weight:600;">Outstanding</span>
+                            <i data-lucide="clock" style="width:14px;height:14px;color:var(--accent-hover);" aria-hidden="true"></i>
                           </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Sep</span>
-                        </div>
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:88%;background:rgba(71,120,168,0.8);animation-delay:180ms;" title="Oct Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:85%;background:#176B52;animation-delay:220ms;" title="Oct Collected (₹3.28L)"></div>
-                          </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Oct</span>
-                        </div>
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:92%;background:rgba(71,120,168,0.8);animation-delay:240ms;" title="Nov Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:88%;background:#176B52;animation-delay:280ms;" title="Nov Collected (₹3.35L)"></div>
-                          </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Nov</span>
-                        </div>
-                        <div class="preview-bar-col">
-                          <div class="preview-bar-pair">
-                            <div class="preview-bar animate-bar-grow" style="height:95%;background:rgba(71,120,168,0.8);animation-delay:300ms;" title="Dec Expected"></div>
-                            <div class="preview-bar animate-bar-grow" style="height:90%;background:#176B52;animation-delay:340ms;" title="Dec Collected (₹3.42L)"></div>
-                          </div>
-                          <span style="font-size:10px;font-weight:500;color:#737373;">Dec</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="form-grid-2" style="gap:0.75rem;">
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:14px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                          <p style="font-size:12px;font-weight:600;color:#171717;">Recent Payment Activity</p>
-                          <i data-lucide="check-circle-2" style="width:14px;height:14px;color:#176B52;" aria-hidden="true"></i>
-                        </div>
-                        <div style="display:flex;flex-direction:column;gap:10px;">
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #EAEAEA;padding-bottom:8px;">
-                            <div style="min-width:0;">
-                              <p class="truncate" style="font-size:12px;font-weight:500;">Arjun Mehta</p>
-                              <p class="truncate" style="font-size:10px;color:#737373;">Green Residency · 204 · UPI</p>
-                            </div>
-                            <div style="text-align:right;flex-shrink:0;">
-                              <p class="tabular-nums" style="font-size:12px;font-weight:600;">₹24,000</p>
-                              <span class="badge badge-success" style="font-size:9px;padding:0 6px;">Paid</span>
-                            </div>
-                          </div>
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #EAEAEA;padding-bottom:8px;">
-                            <div style="min-width:0;">
-                              <p class="truncate" style="font-size:12px;font-weight:500;">Priya Nair</p>
-                              <p class="truncate" style="font-size:10px;color:#737373;">Lakeview Suites · 102 · NEFT</p>
-                            </div>
-                            <div style="text-align:right;flex-shrink:0;">
-                              <p class="tabular-nums" style="font-size:12px;font-weight:600;">₹18,500</p>
-                              <span class="badge badge-warning" style="font-size:9px;padding:0 6px;">Partial</span>
-                            </div>
-                          </div>
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                            <div style="min-width:0;">
-                              <p class="truncate" style="font-size:12px;font-weight:500;">Karan Malhotra</p>
-                              <p class="truncate" style="font-size:10px;color:#737373;">Metro Commercial · 03 · Bank</p>
-                            </div>
-                            <div style="text-align:right;flex-shrink:0;">
-                              <p class="tabular-nums" style="font-size:12px;font-weight:600;">₹42,000</p>
-                              <span class="badge badge-success" style="font-size:9px;padding:0 6px;">Paid</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:14px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                          <p style="font-size:12px;font-weight:600;color:#171717;">Property Occupancy</p>
-                          <span style="font-size:10px;font-weight:600;color:#176B52;">87.5% avg</span>
-                        </div>
-                        <div style="display:flex;flex-direction:column;gap:12px;">
-                          <div>
-                            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-                              <span style="font-weight:500;">Green Residency</span>
-                              <span class="tabular-nums" style="color:#737373;">8/8 units</span>
-                            </div>
-                            <div style="height:6px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;">
-                              <div style="height:100%;width:100%;border-radius:9999px;background:#176B52;"></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-                              <span style="font-weight:500;">Lakeview Suites</span>
-                              <span class="tabular-nums" style="color:#737373;">7/8 units</span>
-                            </div>
-                            <div style="height:6px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;">
-                              <div style="height:100%;width:88%;border-radius:9999px;background:#176B52;"></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-                              <span style="font-weight:500;">Metro Commercial</span>
-                              <span class="tabular-nums" style="color:#737373;">6/8 units</span>
-                            </div>
-                            <div style="height:6px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;">
-                              <div style="height:100%;width:75%;border-radius:9999px;background:#176B52;"></div>
-                            </div>
-                          </div>
+                          <p class="tabular-nums" style="margin-top:6px;font-size:18px;font-weight:700;color:var(--foreground);">₹28,500</p>
+                          <p style="margin-top:2px;font-size:11px;color:var(--warning);">2 invoices pending</p>
                         </div>
                       </div>
                     </div>
@@ -311,640 +187,284 @@
         </div>
       </section>
 
-      <!-- 2. Value Pillars Section -->
-      <section class="section-white">
+      <!-- Section A: Product Overview & Interactive Workspace Preview -->
+      <section id="features" class="section-stone">
         <div class="container-max">
-          <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">Built for Clarity</p>
-            <h2 class="section-title">Everything about your rentals. Finally in one place.</h2>
-            <p class="section-subtitle">
-              Purpose-built for property owners and managers who want reliable
-              records, clean financial visibility, and zero administrative clutter.
+          <div class="reveal" style="max-width:44rem;">
+            <p class="eyebrow">Product Overview</p>
+            <h2 class="section-heading">One calm, structured workspace for your entire rental portfolio.</h2>
+            <p class="section-sub">
+              Replace scattered spreadsheets, paper receipts, and disconnected reminders with a single owner workspace built for clarity across properties, units, tenancies, and rent collection.
             </p>
           </div>
 
-          <div class="value-grid">
-            <div class="reveal" data-delay="0">
-              <div class="value-card">
-                <div style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                  <i data-lucide="clipboard-check" style="width:20px;height:20px;" aria-hidden="true"></i>
-                </div>
-                <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Less manual tracking</h3>
-                <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                  Leave behind scattered spreadsheets, paper registers, and manual follow-ups with structured property and payment records.
-                </p>
-              </div>
-            </div>
-            <div class="reveal" data-delay="60">
-              <div class="value-card">
-                <div style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                  <i data-lucide="eye" style="width:20px;height:20px;" aria-hidden="true"></i>
-                </div>
-                <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Better rent visibility</h3>
-                <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                  See expected rent, completed payments, partial balances, and overdue invoices across every unit in real time.
-                </p>
-              </div>
-            </div>
-            <div class="reveal" data-delay="120">
-              <div class="value-card">
-                <div style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                  <i data-lucide="folder-kanban" style="width:20px;height:20px;" aria-hidden="true"></i>
-                </div>
-                <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Organized tenant records</h3>
-                <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                  Keep tenant profiles, contact information, security deposits, move-in dates, and tenancy history cleanly connected.
-                </p>
-              </div>
-            </div>
-            <div class="reveal" data-delay="180">
-              <div class="value-card">
-                <div style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                  <i data-lucide="line-chart" style="width:20px;height:20px;" aria-hidden="true"></i>
-                </div>
-                <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Clear property performance</h3>
-                <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                  Understand unit occupancy, monthly collection trends, and property-wise income without building custom formulas.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Features Bento Section -->
-      <section id="features" class="section-surface">
-        <div class="container-max">
-          <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">Platform Capabilities</p>
-            <h2 class="section-title">Every core tool for modern rental management</h2>
-            <p class="section-subtitle">
-              From organizing buildings and units to tracking partial rent
-              payments, scheduling rent revisions, and exporting reports.
-            </p>
-          </div>
-
-          <div class="bento-grid">
-            <!-- Feature 1 -->
-            <div class="reveal bento-col-3" data-delay="40">
-              <article class="feature-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                      <i data-lucide="building-2" style="width:20px;height:20px;" aria-hidden="true"></i>
-                    </span>
-                    <span style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">
-                      Properties &amp; Units
-                    </span>
-                  </div>
-                  <h3 style="margin-top:16px;font-size:18px;font-weight:600;">Property Management</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Keep every building, apartment, and commercial space structured with unit-level occupancy and rent defaults.
-                  </p>
-                  <ul class="form-grid-2" style="margin-top:16px;gap:8px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Add and manage multiple properties</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Residential &amp; commercial categories</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Track units and live occupancy</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>View property-specific details</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:24px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:14px;">
-                  <div class="form-grid-2" style="gap:8px;">
-                    <div style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="truncate" style="font-size:12px;font-weight:600;">Green Residency</span>
-                        <span style="border-radius:4px;background:#E9F5EE;padding:2px 6px;font-size:10px;font-weight:500;color:#1F7A4D;">Residential</span>
-                      </div>
-                      <p style="margin-top:6px;font-size:11px;color:#737373;">8 of 8 units occupied · ₹1,76,000/mo</p>
-                    </div>
-                    <div style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:12px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="truncate" style="font-size:12px;font-weight:600;">Metro Commercial</span>
-                        <span style="border-radius:4px;background:#EEF3F8;padding:2px 6px;font-size:10px;font-weight:500;color:#4778A8;">Commercial</span>
-                      </div>
-                      <p style="margin-top:6px;font-size:11px;color:#737373;">6 of 8 units occupied · 2 vacant</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="reveal bento-col-3" data-delay="80">
-              <article class="feature-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                      <i data-lucide="users" style="width:20px;height:20px;" aria-hidden="true"></i>
-                    </span>
-                    <span style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">
-                      Tenant Lifecycle
-                    </span>
-                  </div>
-                  <h3 style="margin-top:16px;font-size:18px;font-weight:600;">Tenant Management</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Maintain complete tenant profiles and tenancy timelines from move-in through notice period and move-out.
-                  </p>
-                  <ul class="form-grid-2" style="margin-top:16px;gap:8px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Maintain tenant profiles</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Contact &amp; tenancy information</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Track move-in &amp; move-out dates</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>View complete tenant history</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:24px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:14px;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 14px;">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                      <div style="display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:9999px;background:#EAF3EF;font-size:12px;font-weight:600;color:#176B52;">
-                        AM
-                      </div>
-                      <div>
-                        <p style="font-size:12px;font-weight:600;">Arjun Mehta · Unit 204</p>
-                        <p style="font-size:11px;color:#737373;">Moved in: 01 Apr 2025 · Deposit: ₹72,000</p>
-                      </div>
-                    </div>
-                    <span class="badge badge-success" style="font-size:10px;">ACTIVE</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="reveal bento-col-2" data-delay="60">
-              <article class="feature-card">
-                <div>
-                  <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                    <i data-lucide="receipt-indian-rupee" style="width:20px;height:20px;" aria-hidden="true"></i>
-                  </span>
-                  <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Rent Tracking</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Record rent payments accurately with full support for partial payments and overdue tracking.
-                  </p>
-                  <ul class="stack-sm" style="margin-top:16px;gap:6px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Record rent payments &amp; receipts</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Paid, partially paid &amp; unpaid status</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Monitor overdue balances &amp; history</li>
-                  </ul>
-                </div>
-
-                <div class="stack-sm" style="margin-top:20px;gap:8px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;">
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;">
-                    <span style="font-weight:500;">Unit 101</span>
-                    <span style="border-radius:4px;background:#E9F5EE;padding:2px 6px;font-size:10px;font-weight:500;color:#1F7A4D;">PAID · ₹22,000</span>
-                  </div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;">
-                    <span style="font-weight:500;">Unit 102</span>
-                    <span style="border-radius:4px;background:#FDF6E7;padding:2px 6px;font-size:10px;font-weight:500;color:#9C6514;">PARTIAL · ₹8,500 due</span>
-                  </div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;">
-                    <span style="font-weight:500;">Unit 304</span>
-                    <span style="border-radius:4px;background:#FCEEEE;padding:2px 6px;font-size:10px;font-weight:500;color:#B83A3A;">OVERDUE · ₹19,000</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="reveal bento-col-2" data-delay="100">
-              <article class="feature-card">
-                <div>
-                  <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                    <i data-lucide="bar-chart-3" style="width:20px;height:20px;" aria-hidden="true"></i>
-                  </span>
-                  <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Rental Income Analytics</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Track monthly rental income, compare property performance, and spot outstanding balances early.
-                  </p>
-                  <ul class="stack-sm" style="margin-top:16px;gap:6px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Monthly income &amp; collection trends</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Compare property performance</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Understand outstanding receivables</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:20px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;">
-                  <div style="display:flex;justify-content:space-between;font-size:11px;color:#737373;">
-                    <span>Collection Rate</span>
-                    <span style="font-weight:600;color:#176B52;">92.3%</span>
-                  </div>
-                  <div style="margin-top:10px;display:flex;height:48px;align-items:flex-end;gap:6px;">
-                    <div style="flex:1;height:58%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                    <div style="flex:1;height:66%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                    <div style="flex:1;height:74%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                    <div style="flex:1;height:70%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                    <div style="flex:1;height:86%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                    <div style="flex:1;height:92%;border-radius:2px 2px 0 0;background:#176B52;"></div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 5 -->
-            <div class="reveal bento-col-2" data-delay="140">
-              <article class="feature-card">
-                <div>
-                  <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                    <i data-lucide="trending-up" style="width:20px;height:20px;" aria-hidden="true"></i>
-                  </span>
-                  <h3 style="margin-top:16px;font-size:16px;font-weight:600;">Rent Revisions</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Schedule rent increases or decreases with effective dates while preserving historical rent records.
-                  </p>
-                  <ul class="stack-sm" style="margin-top:16px;gap:6px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Schedule increases or decreases</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Maintain historical rent records</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Track upcoming effective dates</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:20px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;">
-                  <div style="display:flex;justify-content:space-between;font-size:11px;">
-                    <span style="color:#737373;">Previous</span>
-                    <span class="tabular-nums" style="font-weight:500;">₹22,000</span>
-                  </div>
-                  <div style="margin-top:4px;display:flex;justify-content:space-between;font-size:11px;">
-                    <span style="color:#737373;">Revised (+8%)</span>
-                    <span class="tabular-nums" style="font-weight:600;color:#176B52;">₹23,760</span>
-                  </div>
-                  <div style="margin-top:8px;padding-top:8px;border-top:1px solid #EAEAEA;display:flex;align-items:center;gap:6px;font-size:10px;color:#4778A8;">
-                    <i data-lucide="calendar-clock" style="width:14px;height:14px;" aria-hidden="true"></i>
-                    <span>Scheduled · Effective 01 Jan 2027</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 6 -->
-            <div class="reveal bento-col-3" data-delay="80">
-              <article class="feature-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                      <i data-lucide="bell-ring" style="width:20px;height:20px;" aria-hidden="true"></i>
-                    </span>
-                    <span style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">
-                      Automated Reminders
-                    </span>
-                  </div>
-                  <h3 style="margin-top:16px;font-size:18px;font-weight:600;">Notifications</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Stay ahead of upcoming due dates, overdue rent balances, and expiring agreements with configurable message templates.
-                  </p>
-                  <ul class="form-grid-2" style="margin-top:16px;gap:8px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Upcoming &amp; overdue rent alerts</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Tenancy agreement expiry reminders</li>
-                    <li class="sm-col-span-2" style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#4778A8;"></span>Notify tenants across supported communication channels</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:24px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:14px;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;font-size:12px;">
-                    <div>
-                      <p style="font-weight:600;">Monthly Rent Due Reminder</p>
-                      <p style="font-size:11px;color:#737373;">In-App · Email · WhatsApp &amp; SMS templates</p>
-                    </div>
-                    <span class="badge badge-info" style="font-size:10px;">Template Ready</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Feature 7 -->
-            <div class="reveal bento-col-3" data-delay="120">
-              <article class="feature-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                      <i data-lucide="file-spreadsheet" style="width:20px;height:20px;" aria-hidden="true"></i>
-                    </span>
-                    <span style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">
-                      Exports &amp; Audits
-                    </span>
-                  </div>
-                  <h3 style="margin-top:16px;font-size:18px;font-weight:600;">Reports</h3>
-                  <p style="margin-top:6px;font-size:14px;color:#737373;">
-                    Generate clean rental income statements, outstanding rent ledgers, and occupancy summaries ready to export.
-                  </p>
-                  <ul class="form-grid-2" style="margin-top:16px;gap:8px;font-size:12px;">
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Generate rental income reports</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Review outstanding &amp; overdue rent</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Monitor unit occupancy rates</li>
-                    <li style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:9999px;background:#176B52;"></span>Export records in CSV, Excel &amp; PDF</li>
-                  </ul>
-                </div>
-
-                <div style="margin-top:24px;border-radius:8px;border:1px solid #EAEAEA;background:#F7F8F7;padding:14px;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;">
-                    <div>
-                      <p style="font-size:12px;font-weight:600;">Property-Wise Income Statement</p>
-                      <p style="font-size:11px;color:#737373;">Filtered by date range &amp; property</p>
-                    </div>
-                    <div style="display:flex;gap:6px;font-size:10px;font-weight:600;">
-                      <span style="border-radius:4px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 8px;">CSV</span>
-                      <span style="border-radius:4px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 8px;color:#176B52;">XLSX</span>
-                      <span style="border-radius:4px;border:1px solid #EAEAEA;background:#F7F8F7;padding:2px 8px;color:#4778A8;">PDF</span>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. How It Works Section -->
-      <section id="how-it-works" class="section-white">
-        <div class="container-max">
-          <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">How It Works</p>
-            <h2 class="section-title">Up and running in three simple steps</h2>
-            <p class="section-subtitle">
-              No complex onboarding or spreadsheet migrations required. Set up
-              your workspace in minutes.
-            </p>
-          </div>
-
-          <div class="steps-wrapper">
-            <div class="steps-connector-desktop" aria-hidden="true"></div>
-            <div class="steps-grid">
-              <div class="reveal" data-delay="0">
-                <div class="step-item">
-                  <div class="step-connector-mobile" aria-hidden="true"></div>
-                  <div class="step-node">
-                    <i data-lucide="building-2" style="width:22px;height:22px;" aria-hidden="true"></i>
-                  </div>
-                  <div style="margin-top:0;" class="step-content">
-                    <span class="font-mono" style="display:inline-block;margin-top:24px;font-size:12px;font-weight:600;letter-spacing:0.06em;color:#176B52;">01</span>
-                    <h3 style="margin-top:4px;font-size:18px;font-weight:600;">Add Your Properties</h3>
-                    <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                      Register your properties and organize your rental units.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="reveal" data-delay="90">
-                <div class="step-item">
-                  <div class="step-connector-mobile" aria-hidden="true"></div>
-                  <div class="step-node">
-                    <i data-lucide="user-plus" style="width:22px;height:22px;" aria-hidden="true"></i>
-                  </div>
-                  <div class="step-content">
-                    <span class="font-mono" style="display:inline-block;margin-top:24px;font-size:12px;font-weight:600;letter-spacing:0.06em;color:#176B52;">02</span>
-                    <h3 style="margin-top:4px;font-size:18px;font-weight:600;">Add Your Tenants</h3>
-                    <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                      Maintain tenant details and assign them to properties.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="reveal" data-delay="180">
-                <div class="step-item">
-                  <div class="step-node">
-                    <i data-lucide="line-chart" style="width:22px;height:22px;" aria-hidden="true"></i>
-                  </div>
-                  <div class="step-content">
-                    <span class="font-mono" style="display:inline-block;margin-top:24px;font-size:12px;font-weight:600;letter-spacing:0.06em;color:#176B52;">03</span>
-                    <h3 style="margin-top:4px;font-size:18px;font-weight:600;">Track Everything</h3>
-                    <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                      Monitor rent, payments, outstanding balances and rental performance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Interactive Product Showcase -->
-      <section id="showcase" class="section-surface">
-        <div class="container-max">
-          <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
-            <div style="max-width:42rem;">
-              <p class="eyebrow">Product Preview</p>
-              <h2 class="section-title">Your entire rental portfolio. One clear view.</h2>
-              <p class="section-subtitle">
-                Explore how RENTDE brings properties, tenants, rent invoices,
-                and income analytics together in a single calm interface.
-              </p>
-            </div>
-            <span style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:4px 12px;font-size:12px;font-weight:500;color:#737373;">
-              Sample Workspace View
-            </span>
-          </div>
-
-          <div role="tablist" aria-label="Product workspace views" class="showcase-tablist">
-            <button type="button" role="tab" id="showcase-tab-dashboard" data-showcase-tab="dashboard" aria-selected="true" aria-controls="showcase-tabpanel" class="showcase-tab is-active">
-              <i data-lucide="layout-dashboard" style="width:16px;height:16px;" aria-hidden="true"></i>
-              <span>Owner Dashboard</span>
+          <div class="showcase-tabs" role="tablist" aria-label="Workspace preview tabs">
+            <button type="button" role="tab" id="showcase-tab-dashboard" data-showcase-tab="dashboard" aria-selected="true" class="showcase-tab is-active">
+              <i data-lucide="layout-dashboard" style="width:15px;height:15px;" aria-hidden="true"></i>
+              Dashboard
             </button>
-            <button type="button" role="tab" id="showcase-tab-properties" data-showcase-tab="properties" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
-              <i data-lucide="building-2" style="width:16px;height:16px;" aria-hidden="true"></i>
-              <span>Property Management</span>
+            <button type="button" role="tab" id="showcase-tab-properties" data-showcase-tab="properties" aria-selected="false" class="showcase-tab">
+              <i data-lucide="building-2" style="width:15px;height:15px;" aria-hidden="true"></i>
+              Properties
             </button>
-            <button type="button" role="tab" id="showcase-tab-tenants" data-showcase-tab="tenants" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
-              <i data-lucide="users" style="width:16px;height:16px;" aria-hidden="true"></i>
-              <span>Tenant Records</span>
+            <button type="button" role="tab" id="showcase-tab-tenants" data-showcase-tab="tenants" aria-selected="false" class="showcase-tab">
+              <i data-lucide="users" style="width:15px;height:15px;" aria-hidden="true"></i>
+              Tenants
             </button>
-            <button type="button" role="tab" id="showcase-tab-collection" data-showcase-tab="collection" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
-              <i data-lucide="receipt-indian-rupee" style="width:16px;height:16px;" aria-hidden="true"></i>
-              <span>Rent Collection</span>
+            <button type="button" role="tab" id="showcase-tab-collection" data-showcase-tab="collection" aria-selected="false" class="showcase-tab">
+              <i data-lucide="receipt-indian-rupee" style="width:15px;height:15px;" aria-hidden="true"></i>
+              Collection
             </button>
-            <button type="button" role="tab" id="showcase-tab-analytics" data-showcase-tab="analytics" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
-              <i data-lucide="bar-chart-3" style="width:16px;height:16px;" aria-hidden="true"></i>
-              <span>Income Analytics</span>
+            <button type="button" role="tab" id="showcase-tab-analytics" data-showcase-tab="analytics" aria-selected="false" class="showcase-tab">
+              <i data-lucide="bar-chart-3" style="width:15px;height:15px;" aria-hidden="true"></i>
+              Analytics
             </button>
           </div>
 
-          <div id="showcase-tabpanel" role="tabpanel" aria-labelledby="showcase-tab-dashboard" class="preview-window" style="margin-top:20px;box-shadow:0 10px 30px -14px rgba(23,23,23,0.1);">
-            <div class="preview-chrome" style="padding:12px 20px;">
-              <p id="showcase-caption" style="font-size:12px;font-weight:500;color:#171717;">
-                Track expected rent, collected payments, pending balances, and occupancy across your entire portfolio.
-              </p>
-              <span style="font-size:11px;font-weight:500;color:#737373;">Illustrative Data</span>
+          <p id="showcase-caption" style="margin-top:0.875rem;font-size:0.875rem;color:var(--muted-fg);">
+            Track expected rent, collected payments, pending balances, and occupancy across your entire portfolio.
+          </p>
+
+          <div id="showcase-tabpanel" role="tabpanel" aria-labelledby="showcase-tab-dashboard" class="preview-window" style="margin-top:1.25rem;">
+            <div class="preview-chrome">
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <div class="preview-dots" aria-hidden="true">
+                  <span class="preview-dot"></span>
+                  <span class="preview-dot"></span>
+                  <span class="preview-dot"></span>
+                </div>
+                <span style="margin-left:4px;font-size:12px;font-weight:600;color:var(--foreground);">RENTDE Workspace</span>
+              </div>
+              <span class="badge badge-neutral" style="font-size:10px;">Illustrative Sample Data</span>
             </div>
 
-            <div style="padding:20px;">
+            <div class="preview-body" style="padding:1.5rem;">
               <!-- Panel 1: Dashboard -->
-              <div data-showcase-panel="dashboard" class="stack-md">
-                <div class="kpi-grid-4">
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                    <p style="font-size:12px;color:#737373;">Expected Rent</p>
-                    <p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">₹3,70,500</p>
-                    <p style="margin-top:4px;font-size:11px;color:#737373;">Current month</p>
+              <div data-showcase-panel="dashboard">
+                <div class="form-grid-4">
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Expected Rent</p>
+                    <p class="tabular-nums" style="margin-top:6px;font-size:20px;font-weight:700;">₹3,70,500</p>
                   </div>
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                    <p style="font-size:12px;color:#737373;">Rent Collected</p>
-                    <p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:#176B52;">₹3,42,000</p>
-                    <p style="margin-top:4px;font-size:11px;color:#176B52;">92.3% collected</p>
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Collected This Month</p>
+                    <p class="tabular-nums" style="margin-top:6px;font-size:20px;font-weight:700;color:var(--primary);">₹3,42,000</p>
                   </div>
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                    <p style="font-size:12px;color:#737373;">Pending Rent</p>
-                    <p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:#9C6514;">₹28,500</p>
-                    <p style="margin-top:4px;font-size:11px;color:#737373;">3 open invoices</p>
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Pending / Overdue</p>
+                    <p class="tabular-nums" style="margin-top:6px;font-size:20px;font-weight:700;color:var(--danger);">₹28,500</p>
                   </div>
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                    <p style="font-size:12px;color:#737373;">Portfolio Occupancy</p>
-                    <p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">21 / 24</p>
-                    <p style="margin-top:4px;font-size:11px;color:#4778A8;">87.5% occupied</p>
-                  </div>
-                </div>
-
-                <div class="grid-2col" style="gap:16px;">
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:16px;">
-                    <p style="font-size:12px;font-weight:600;">Overdue &amp; Due Soon</p>
-                    <div class="stack-sm" style="margin-top:12px;font-size:12px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;">
-                        <div>
-                          <p style="font-weight:600;">Rohan Deshmukh</p>
-                          <p style="font-size:11px;color:#737373;">Metro Commercial · Unit 05 · Due 05 Dec</p>
-                        </div>
-                        <span class="tabular-nums" style="font-weight:600;color:#B83A3A;">₹19,000</span>
-                      </div>
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;">
-                        <div>
-                          <p style="font-weight:600;">Priya Nair</p>
-                          <p style="font-size:11px;color:#737373;">Lakeview Suites · Unit 102 · Partial balance</p>
-                        </div>
-                        <span class="tabular-nums" style="font-weight:600;color:#9C6514;">₹9,500</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div style="border-radius:8px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:16px;">
-                    <p style="font-size:12px;font-weight:600;">Upcoming Tenancy Milestones</p>
-                    <div class="stack-sm" style="margin-top:12px;font-size:12px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;">
-                        <div>
-                          <p style="font-weight:600;">Neha Kulkarni (Move-In)</p>
-                          <p style="font-size:11px;color:#737373;">Lakeview Suites · Unit 201</p>
-                        </div>
-                        <span class="badge badge-info" style="font-size:10px;">15 Dec 2026</span>
-                      </div>
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:10px 12px;">
-                        <div>
-                          <p style="font-weight:600;">Rent Revision Scheduled</p>
-                          <p style="font-size:11px;color:#737373;">Green Residency · Unit 104 (+6%)</p>
-                        </div>
-                        <span class="badge badge-primary" style="font-size:10px;">01 Jan 2027</span>
-                      </div>
-                    </div>
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Active Tenancies</p>
+                    <p class="tabular-nums" style="margin-top:6px;font-size:20px;font-weight:700;">22 Units</p>
                   </div>
                 </div>
               </div>
 
               <!-- Panel 2: Properties -->
-              <div data-showcase-panel="properties" class="hidden grid-3col">
-                <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <div style="display:flex;justify-content:space-between;gap:8px;">
-                    <div><h4 style="font-size:14px;font-weight:600;">Green Residency</h4><p style="font-size:12px;color:#737373;">Indiranagar, Bengaluru</p></div>
-                    <span class="badge badge-neutral" style="font-size:10px;">Residential Building</span>
-                  </div>
-                  <div class="stack-sm" style="margin-top:16px;padding-top:12px;border-top:1px solid #EAEAEA;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Occupancy</span><span style="font-weight:500;">8 / 8 occupied</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Monthly Rent</span><span class="tabular-nums" style="font-weight:600;color:#176B52;">₹1,76,000</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Outstanding</span><span class="tabular-nums" style="font-weight:500;">₹0</span></div>
-                  </div>
-                </div>
-                <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <div style="display:flex;justify-content:space-between;gap:8px;">
-                    <div><h4 style="font-size:14px;font-weight:600;">Lakeview Suites</h4><p style="font-size:12px;color:#737373;">HSR Layout, Bengaluru</p></div>
-                    <span class="badge badge-neutral" style="font-size:10px;">Apartment Units</span>
-                  </div>
-                  <div class="stack-sm" style="margin-top:16px;padding-top:12px;border-top:1px solid #EAEAEA;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Occupancy</span><span style="font-weight:500;">7 / 8 occupied</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Monthly Rent</span><span class="tabular-nums" style="font-weight:600;color:#176B52;">₹1,12,500</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Outstanding</span><span class="tabular-nums" style="font-weight:500;">₹9,500</span></div>
-                  </div>
-                </div>
-                <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <div style="display:flex;justify-content:space-between;gap:8px;">
-                    <div><h4 style="font-size:14px;font-weight:600;">Metro Commercial</h4><p style="font-size:12px;color:#737373;">Koramangala, Bengaluru</p></div>
-                    <span class="badge badge-neutral" style="font-size:10px;">Commercial Shops</span>
-                  </div>
-                  <div class="stack-sm" style="margin-top:16px;padding-top:12px;border-top:1px solid #EAEAEA;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Occupancy</span><span style="font-weight:500;">6 / 8 occupied</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Monthly Rent</span><span class="tabular-nums" style="font-weight:600;color:#176B52;">₹82,000</span></div>
-                    <div style="display:flex;justify-content:space-between;"><span style="color:#737373;">Outstanding</span><span class="tabular-nums" style="font-weight:500;">₹19,000</span></div>
-                  </div>
+              <div data-showcase-panel="properties" class="hidden">
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Type</th>
+                        <th>Units</th>
+                        <th>Occupancy</th>
+                        <th class="text-right">Monthly Potential</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Kaveri Residency</strong><br /><span style="font-size:12px;color:var(--muted-fg);">Indiranagar, Bengaluru</span></td>
+                        <td>Residential</td>
+                        <td class="tabular-nums">12</td>
+                        <td><span class="badge badge-success">11 / 12 Occupied</span></td>
+                        <td class="text-right tabular-nums">₹2,16,000</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Saffron Arcade</strong><br /><span style="font-size:12px;color:var(--muted-fg);">Baner, Pune</span></td>
+                        <td>Commercial</td>
+                        <td class="tabular-nums">6</td>
+                        <td><span class="badge badge-success">6 / 6 Occupied</span></td>
+                        <td class="text-right tabular-nums">₹1,54,500</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
               <!-- Panel 3: Tenants -->
-              <div data-showcase-panel="tenants" class="hidden" style="overflow-x:auto;">
-                <table class="data-table" style="min-width:540px;font-size:12px;">
-                  <thead>
-                    <tr>
-                      <th>Tenant</th>
-                      <th>Property &amp; Unit</th>
-                      <th>Move-In Date</th>
-                      <th>Monthly Rent</th>
-                      <th class="text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td style="font-weight:600;">Arjun Mehta</td><td style="color:#737373;">Green Residency · 204</td><td style="color:#737373;">01 Apr 2025</td><td class="tabular-nums" style="font-weight:500;">₹24,000</td><td class="text-right"><span class="badge badge-success" style="font-size:10px;">ACTIVE</span></td></tr>
-                    <tr><td style="font-weight:600;">Priya Nair</td><td style="color:#737373;">Lakeview Suites · 102</td><td style="color:#737373;">15 Jul 2025</td><td class="tabular-nums" style="font-weight:500;">₹18,500</td><td class="text-right"><span class="badge badge-success" style="font-size:10px;">ACTIVE</span></td></tr>
-                    <tr><td style="font-weight:600;">Neha Kulkarni</td><td style="color:#737373;">Lakeview Suites · 201</td><td style="color:#737373;">15 Dec 2026</td><td class="tabular-nums" style="font-weight:500;">₹21,000</td><td class="text-right"><span class="badge badge-info" style="font-size:10px;">UPCOMING</span></td></tr>
-                    <tr><td style="font-weight:600;">Siddharth Rao</td><td style="color:#737373;">Green Residency · 103</td><td style="color:#737373;">01 Feb 2024</td><td class="tabular-nums" style="font-weight:500;">₹22,500</td><td class="text-right"><span class="badge badge-warning" style="font-size:10px;">NOTICE_GIVEN</span></td></tr>
-                  </tbody>
-                </table>
+              <div data-showcase-panel="tenants" class="hidden">
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tenant</th>
+                        <th>Property &amp; Unit</th>
+                        <th>Agreement</th>
+                        <th>Monthly Rent</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Ananya Deshmukh</strong><br /><span style="font-size:12px;color:var(--muted-fg);">+91 98201 44120</span></td>
+                        <td>Kaveri Residency · Unit 302</td>
+                        <td>11 Months · Ends Nov 2027</td>
+                        <td class="tabular-nums">₹24,000</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Arjun Mehta</strong><br /><span style="font-size:12px;color:var(--muted-fg);">+91 98114 77390</span></td>
+                        <td>Saffron Arcade · Suite 2B</td>
+                        <td>36 Months · Ends Mar 2028</td>
+                        <td class="tabular-nums">₹38,500</td>
+                        <td><span class="badge badge-warning">Notice Period</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <!-- Panel 4: Collection -->
-              <div data-showcase-panel="collection" class="hidden" style="overflow-x:auto;">
-                <table class="data-table" style="min-width:580px;font-size:12px;">
-                  <thead>
-                    <tr>
-                      <th>Invoice</th>
-                      <th>Tenant</th>
-                      <th>Billed</th>
-                      <th>Collected</th>
-                      <th>Balance</th>
-                      <th class="text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td class="font-mono" style="font-size:11px;color:#737373;">INV-2026-12-001</td><td style="font-weight:600;">Arjun Mehta</td><td class="tabular-nums">₹24,000</td><td class="tabular-nums" style="color:#176B52;">₹24,000</td><td class="tabular-nums" style="font-weight:500;">₹0</td><td class="text-right"><span class="badge badge-success" style="font-size:10px;">PAID</span></td></tr>
-                    <tr><td class="font-mono" style="font-size:11px;color:#737373;">INV-2026-12-002</td><td style="font-weight:600;">Priya Nair</td><td class="tabular-nums">₹18,500</td><td class="tabular-nums" style="color:#176B52;">₹9,000</td><td class="tabular-nums" style="font-weight:500;">₹9,500</td><td class="text-right"><span class="badge badge-warning" style="font-size:10px;">PARTIALLY_PAID</span></td></tr>
-                    <tr><td class="font-mono" style="font-size:11px;color:#737373;">INV-2026-12-003</td><td style="font-weight:600;">Karan Malhotra</td><td class="tabular-nums">₹42,000</td><td class="tabular-nums" style="color:#176B52;">₹42,000</td><td class="tabular-nums" style="font-weight:500;">₹0</td><td class="text-right"><span class="badge badge-success" style="font-size:10px;">PAID</span></td></tr>
-                    <tr><td class="font-mono" style="font-size:11px;color:#737373;">INV-2026-12-004</td><td style="font-weight:600;">Rohan Deshmukh</td><td class="tabular-nums">₹19,000</td><td class="tabular-nums" style="color:#176B52;">₹0</td><td class="tabular-nums" style="font-weight:500;">₹19,000</td><td class="text-right"><span class="badge badge-danger" style="font-size:10px;">OVERDUE</span></td></tr>
-                  </tbody>
-                </table>
+              <div data-showcase-panel="collection" class="hidden">
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Invoice</th>
+                        <th>Tenant &amp; Unit</th>
+                        <th>Due Amount</th>
+                        <th>Paid</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="font-mono" style="font-size:12px;">INV-2026-104</td>
+                        <td>Ananya Deshmukh · Unit 302</td>
+                        <td class="tabular-nums">₹24,000</td>
+                        <td class="tabular-nums">₹24,000</td>
+                        <td><span class="badge badge-success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono" style="font-size:12px;">INV-2026-108</td>
+                        <td>Rohan Kulkarni · Unit 105</td>
+                        <td class="tabular-nums">₹18,500</td>
+                        <td class="tabular-nums">₹10,000</td>
+                        <td><span class="badge badge-warning">Partial</span></td>
+                      </tr>
+                      <tr>
+                        <td class="font-mono" style="font-size:12px;">INV-2026-112</td>
+                        <td>Meera Nair · Unit 401</td>
+                        <td class="tabular-nums">₹20,000</td>
+                        <td class="tabular-nums">₹0</td>
+                        <td><span class="badge badge-danger">Overdue</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <!-- Panel 5: Analytics -->
-              <div data-showcase-panel="analytics" class="hidden grid-2col" style="gap:20px;">
-                <div style="border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <p style="font-size:12px;font-weight:600;">Property-Wise Collection Performance</p>
-                  <div class="stack-md" style="margin-top:16px;">
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span style="font-weight:500;">Green Residency</span><span class="tabular-nums" style="color:#737373;">₹1,76,000 (100%)</span></div>
-                      <div style="height:8px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;"><div style="height:100%;width:100%;background:#176B52;border-radius:9999px;"></div></div>
-                    </div>
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span style="font-weight:500;">Lakeview Suites</span><span class="tabular-nums" style="color:#737373;">₹1,03,000 (91%)</span></div>
-                      <div style="height:8px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;"><div style="height:100%;width:91%;background:#176B52;border-radius:9999px;"></div></div>
-                    </div>
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span style="font-weight:500;">Metro Commercial</span><span class="tabular-nums" style="color:#737373;">₹63,000 (77%)</span></div>
-                      <div style="height:8px;width:100%;border-radius:9999px;background:#F7F8F7;overflow:hidden;"><div style="height:100%;width:77%;background:#176B52;border-radius:9999px;"></div></div>
-                    </div>
+              <div data-showcase-panel="analytics" class="hidden">
+                <div class="form-grid-3">
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Collection Efficiency</p>
+                    <p class="tabular-nums" style="margin-top:6px;font-size:22px;font-weight:700;color:var(--primary);">92.3%</p>
+                    <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">On-time &amp; partial receipts</p>
+                  </div>
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Top Performing Property</p>
+                    <p style="margin-top:6px;font-size:17px;font-weight:700;">Kaveri Residency</p>
+                    <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">₹2,16,000 / month</p>
+                  </div>
+                  <div class="preview-kpi-box">
+                    <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Export Formats</p>
+                    <p style="margin-top:6px;font-size:17px;font-weight:700;">CSV · Excel · PDF</p>
+                    <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Owner-ready ledgers</p>
                   </div>
                 </div>
-                <div style="border-radius:8px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Property Management -->
+      <section class="section-ivory">
+        <div class="container-max">
+          <div class="editorial-split">
+            <div class="editorial-col-5 reveal">
+              <p class="eyebrow">Property Management</p>
+              <h2 class="section-heading">Every building, floor, and unit cleanly structured.</h2>
+              <p class="section-sub">
+                Keep residential apartments, independent houses, and commercial spaces organised with unit-level occupancy and monthly rent potential at a glance.
+              </p>
+
+              <div class="editorial-feature-list">
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="building-2" style="width:18px;height:18px;" aria-hidden="true"></i></span>
                   <div>
-                    <p style="font-size:12px;font-weight:600;">6-Month Collection Summary</p>
-                    <p style="margin-top:4px;font-size:12px;color:#737373;">Consistent visibility across expected vs received rent</p>
+                    <p style="font-weight:600;">Multiple properties &amp; individual units</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Group units under each property with default rent, floor details, and occupancy status.</p>
                   </div>
-                  <div class="form-grid-3" style="margin-top:24px;gap:12px;">
-                    <div style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:12px;"><p style="font-size:11px;color:#737373;">Avg Collection</p><p class="tabular-nums" style="margin-top:4px;font-size:16px;font-weight:600;color:#176B52;">92.3%</p></div>
-                    <div style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:12px;"><p style="font-size:11px;color:#737373;">On-Time Rate</p><p class="tabular-nums" style="margin-top:4px;font-size:16px;font-weight:600;color:#4778A8;">88.0%</p></div>
-                    <div style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:12px;"><p style="font-size:11px;color:#737373;">Open Dues</p><p class="tabular-nums" style="margin-top:4px;font-size:16px;font-weight:600;color:#9C6514;">₹28,500</p></div>
+                </div>
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="pie-chart" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Real-time occupancy &amp; performance</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Spot vacant units immediately and compare expected versus collected rent per property.</p>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-col-7 reveal" data-delay="80">
+              <div class="card" style="overflow:hidden;">
+                <div class="card-header" style="background-color:var(--surface-muted);">
+                  <span class="card-title">
+                    <i data-lucide="building-2" style="width:16px;height:16px;color:var(--primary);" aria-hidden="true"></i>
+                    Portfolio Unit Directory
+                  </span>
+                  <span class="badge badge-neutral">Illustrative Sample</span>
+                </div>
+                <div class="table-wrapper table-wrapper-flush">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Property &amp; Address</th>
+                        <th>Type</th>
+                        <th>Units</th>
+                        <th>Occupancy</th>
+                        <th class="text-right">Monthly Potential</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Kaveri Residency</strong><br /><span style="font-size:12px;color:var(--muted-fg);">12th Main, Indiranagar, Bengaluru</span></td>
+                        <td>Residential</td>
+                        <td class="tabular-nums">12</td>
+                        <td><span class="badge badge-success">91.7%</span></td>
+                        <td class="text-right tabular-nums">₹2,16,000</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Saffron Arcade</strong><br /><span style="font-size:12px;color:var(--muted-fg);">High Street, Baner, Pune</span></td>
+                        <td>Commercial</td>
+                        <td class="tabular-nums">6</td>
+                        <td><span class="badge badge-success">100%</span></td>
+                        <td class="text-right tabular-nums">₹1,54,500</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Cedar Courtyard</strong><br /><span style="font-size:12px;color:var(--muted-fg);">Jubilee Hills, Hyderabad</span></td>
+                        <td>Residential</td>
+                        <td class="tabular-nums">6</td>
+                        <td><span class="badge badge-neutral">83.3%</span></td>
+                        <td class="text-right tabular-nums">₹1,32,000</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -952,75 +472,78 @@
         </div>
       </section>
 
-      <!-- 6. Solutions Section -->
-      <section id="solutions" class="section-white">
+      <!-- Section C: Tenant Management -->
+      <section class="section-paper">
         <div class="container-max">
-          <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">Who Is RENTDE For?</p>
-            <h2 class="section-title">Designed for owners and teams managing rental income</h2>
-            <p class="section-subtitle">
-              Whether you oversee a handful of residential apartments or manage
-              multiple commercial and residential buildings, RENTDE adapts to your portfolio.
-            </p>
-          </div>
-
-          <div class="grid-2col" style="margin-top:40px;gap:24px;">
-            <div class="reveal" data-delay="40">
-              <div style="display:flex;height:100%;flex-direction:column;justify-content:space-between;border-radius:12px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:28px;">
-                <div>
-                  <div style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                    <i data-lucide="home" style="width:20px;height:20px;" aria-hidden="true"></i>
-                  </div>
-                  <h3 style="margin-top:20px;font-size:20px;font-weight:600;">Individual Landlords</h3>
-                  <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                    Manage a few rental properties without spreadsheets, confusion or manual tracking.
-                  </p>
-                  <ul class="stack-sm" style="margin-top:20px;gap:10px;font-size:14px;">
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:3px;flex-shrink:0;"></i><span>Clear record of every tenant, deposit, and rent due date</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:3px;flex-shrink:0;"></i><span>Simple payment logging with partial payment support</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:3px;flex-shrink:0;"></i><span>Instant receipts and clean monthly income summaries</span></li>
-                  </ul>
+          <div class="editorial-split">
+            <div class="editorial-col-7 reveal">
+              <div class="card" style="overflow:hidden;">
+                <div class="card-header" style="background-color:var(--surface-muted);">
+                  <span class="card-title">
+                    <i data-lucide="users" style="width:16px;height:16px;color:var(--primary);" aria-hidden="true"></i>
+                    Tenant &amp; Tenancy Records
+                  </span>
+                  <span class="badge badge-primary">Active &amp; Upcoming</span>
                 </div>
-
-                <div style="margin-top:28px;border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-                    <span style="font-weight:600;">My Rentals · 3 Units</span>
-                    <span style="border-radius:4px;background:#E9F5EE;padding:2px 8px;font-size:10px;font-weight:500;color:#1F7A4D;">100% Occupied</span>
-                  </div>
-                  <div class="stack-sm" style="margin-top:12px;gap:8px;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;border-radius:4px;background:#F7F8F7;padding:8px 12px;"><span>Flat 1A · R. Verma</span><span style="font-weight:500;color:#176B52;">Paid · ₹22,000</span></div>
-                    <div style="display:flex;justify-content:space-between;border-radius:4px;background:#F7F8F7;padding:8px 12px;"><span>Flat 1B · S. Iyer</span><span style="font-weight:500;color:#176B52;">Paid · ₹22,000</span></div>
-                  </div>
+                <div class="table-wrapper table-wrapper-flush">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tenant</th>
+                        <th>Unit</th>
+                        <th>Move-In / End</th>
+                        <th>Agreement</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Ananya Deshmukh</strong><br /><span style="font-size:12px;color:var(--muted-fg);">+91 98201 44120</span></td>
+                        <td>Unit 302</td>
+                        <td style="font-size:12px;">01 Jan 2026 — 30 Nov 2026</td>
+                        <td><span class="badge badge-success">Signed</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Vikramaditya Rao</strong><br /><span style="font-size:12px;color:var(--muted-fg);">+91 99002 51840</span></td>
+                        <td>Unit 204</td>
+                        <td style="font-size:12px;">15 Mar 2026 — 14 Feb 2027</td>
+                        <td><span class="badge badge-success">Signed</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Arjun Mehta</strong><br /><span style="font-size:12px;color:var(--muted-fg);">+91 98114 77390</span></td>
+                        <td>Suite 2B</td>
+                        <td style="font-size:12px;">01 Apr 2024 — 31 Jan 2027</td>
+                        <td><span class="badge badge-warning">Notice Given</span></td>
+                        <td><span class="badge badge-warning">Vacating</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
 
-            <div class="reveal" data-delay="100">
-              <div style="display:flex;height:100%;flex-direction:column;justify-content:space-between;border-radius:12px;border:1px solid #EAEAEA;background:rgba(247,248,247,0.6);padding:28px;">
-                <div>
-                  <div style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:8px;background:#EEF3F8;color:#4778A8;">
-                    <i data-lucide="building-2" style="width:20px;height:20px;" aria-hidden="true"></i>
-                  </div>
-                  <h3 style="margin-top:20px;font-size:20px;font-weight:600;">Property Managers</h3>
-                  <p style="margin-top:8px;font-size:14px;line-height:1.6;color:#737373;">
-                    Keep multiple properties, tenants and rental collections organized from one centralized workspace.
-                  </p>
-                  <ul class="stack-sm" style="margin-top:20px;gap:10px;font-size:14px;">
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#4778A8;margin-top:3px;flex-shrink:0;"></i><span>Unified multi-property filtering and unit occupancy tracking</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#4778A8;margin-top:3px;flex-shrink:0;"></i><span>Scheduled rent revisions, notice tracking, and audit logs</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#4778A8;margin-top:3px;flex-shrink:0;"></i><span>Exportable CSV, Excel, and PDF portfolio reports</span></li>
-                  </ul>
-                </div>
+            <div class="editorial-col-5 reveal" data-delay="80">
+              <p class="eyebrow eyebrow-clay">Tenant Management</p>
+              <h2 class="section-heading">Clear tenancy timelines, agreements, and contact records.</h2>
+              <p class="section-sub">
+                Maintain complete tenant directories with unit assignments, move-in and move-out tracking, security deposits, and agreement documents in one searchable place.
+              </p>
 
-                <div style="margin-top:28px;border-radius:8px;border:1px solid #EAEAEA;background:#fff;padding:16px;">
-                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
-                    <span style="font-weight:600;">Portfolio Filter · All Buildings</span>
-                    <span style="border-radius:4px;background:#EEF3F8;padding:2px 8px;font-size:10px;font-weight:500;color:#4778A8;">6 Properties</span>
+              <div class="editorial-feature-list">
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="calendar-check-2" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Move-in &amp; move-out tracking</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Never miss upcoming lease expirations, notice periods, or unit handovers.</p>
                   </div>
-                  <div class="form-grid-3" style="margin-top:12px;gap:8px;text-align:center;font-size:12px;">
-                    <div style="border-radius:4px;background:#F7F8F7;padding:10px;"><p style="font-size:10px;color:#737373;">Collected</p><p class="tabular-nums" style="margin-top:2px;font-weight:600;color:#176B52;">92.3%</p></div>
-                    <div style="border-radius:4px;background:#F7F8F7;padding:10px;"><p style="font-size:10px;color:#737373;">Open Dues</p><p class="tabular-nums" style="margin-top:2px;font-weight:600;color:#9C6514;">3 Units</p></div>
-                    <div style="border-radius:4px;background:#F7F8F7;padding:10px;"><p style="font-size:10px;color:#737373;">Expiring</p><p class="tabular-nums" style="margin-top:2px;font-weight:600;color:#4778A8;">2 Leases</p></div>
+                </div>
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="file-text" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Agreement &amp; contact details</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Store phone numbers, IDs, deposits, and rental agreements alongside each tenancy.</p>
                   </div>
                 </div>
               </div>
@@ -1029,233 +552,289 @@
         </div>
       </section>
 
-      <!-- 7. Pricing Section -->
-      <section id="pricing" class="section-surface">
+      <!-- Section D & E: Rent, Payments & Financial Clarity -->
+      <section class="section-ivory">
         <div class="container-max">
-          <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">Pricing</p>
-            <h2 class="section-title">Simple plans designed to grow with your portfolio</h2>
-            <p class="section-subtitle">
-              Final subscription pricing is coming soon. Create your workspace
-              now to explore RENTDE or reach out to our team for larger portfolios.
-            </p>
-          </div>
+          <div class="editorial-split">
+            <div class="editorial-col-5 reveal">
+              <p class="eyebrow">Rent, Payments &amp; Financial Clarity</p>
+              <h2 class="section-heading">Know what is due, collected, and outstanding every month.</h2>
+              <p class="section-sub">
+                Track monthly rent invoices across Paid, Partial, and Overdue states, record payments with traceable receipts, and review portfolio performance over time.
+              </p>
 
-          <div class="pricing-grid">
-            <div class="reveal" data-delay="0">
-              <div class="pricing-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                    <h3 style="font-size:18px;font-weight:600;">Starter</h3>
-                    <span style="border-radius:9999px;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">Early Access</span>
+              <div class="editorial-feature-list">
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="receipt-indian-rupee" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Full &amp; partial payment ledger</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Record UPI, bank transfer, cheque, or cash payments with automatic balance updates and receipts.</p>
                   </div>
-                  <p style="margin-top:8px;font-size:14px;color:#737373;">For individual landlords managing their initial rental units.</p>
-                  <div style="margin-top:20px;padding:16px 0;border-top:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA;">
-                    <p style="font-size:20px;font-weight:600;">Pricing Coming Soon</p>
-                    <p style="margin-top:4px;font-size:12px;color:#737373;">Create a workspace today while plans are finalized.</p>
-                  </div>
-                  <ul class="stack-sm" style="margin-top:20px;gap:12px;font-size:14px;">
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Basic property management</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Tenant records</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Rent payment tracking</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Payment receipts &amp; history</span></li>
-                  </ul>
                 </div>
-                <div style="margin-top:28px;">
-                  <a href="/register" class="btn btn-outline btn-lg w-full">
-                    Get Started <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                  </a>
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="trending-up" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Monthly income &amp; property performance</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Monitor collection rates, overdue rent lists, and rent revisions without manual spreadsheets.</p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="reveal" data-delay="70">
-              <div class="pricing-card is-highlighted">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                    <h3 style="font-size:18px;font-weight:600;">Professional</h3>
-                    <span style="border-radius:9999px;background:#EAF3EF;padding:2px 10px;font-size:11px;font-weight:500;color:#176B52;">Growing Portfolios</span>
-                  </div>
-                  <p style="margin-top:8px;font-size:14px;color:#737373;">For landlords and managers scaling across multiple residential or commercial properties.</p>
-                  <div style="margin-top:20px;padding:16px 0;border-top:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA;">
-                    <p style="font-size:20px;font-weight:600;">Pricing Coming Soon</p>
-                    <p style="margin-top:4px;font-size:12px;color:#737373;">Full workspace access available during early access.</p>
-                  </div>
-                  <ul class="stack-sm" style="margin-top:20px;gap:12px;font-size:14px;">
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Multiple property management</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Advanced reporting &amp; exports</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Rent revision tracking</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Notifications &amp; reminders</span></li>
-                  </ul>
+            <div class="editorial-col-7 reveal" data-delay="80">
+              <div class="card">
+                <div class="card-header" style="background-color:var(--surface-muted);">
+                  <span class="card-title">
+                    <i data-lucide="bar-chart-3" style="width:16px;height:16px;color:var(--primary);" aria-hidden="true"></i>
+                    Monthly Income Overview
+                  </span>
+                  <span class="badge badge-neutral">Illustrative Sample Data</span>
                 </div>
-                <div style="margin-top:28px;">
-                  <a href="/register" class="btn btn-primary btn-lg w-full">
-                    Get Started <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="reveal" data-delay="140">
-              <div class="pricing-card">
-                <div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                    <h3 style="font-size:18px;font-weight:600;">Enterprise</h3>
-                    <span style="border-radius:9999px;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">Custom Scale</span>
-                  </div>
-                  <p style="margin-top:8px;font-size:14px;color:#737373;">For professional property management businesses with larger portfolio requirements.</p>
-                  <div style="margin-top:20px;padding:16px 0;border-top:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA;">
-                    <p style="font-size:20px;font-weight:600;">Contact Team</p>
-                    <p style="margin-top:4px;font-size:12px;color:#737373;">Tailored onboarding for larger operational teams.</p>
-                  </div>
-                  <ul class="stack-sm" style="margin-top:20px;gap:12px;font-size:14px;">
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Larger portfolio requirements</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Advanced management capabilities</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Dedicated onboarding support</span></li>
-                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Structured multi-property workflows</span></li>
-                  </ul>
-                </div>
-                <div style="margin-top:28px;">
-                  <a href="/#contact" class="btn btn-outline btn-lg w-full">
-                    Contact Us <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. FAQ Section -->
-      <section id="faq" class="section-white">
-        <div class="container-max" style="max-width:56rem;">
-          <div class="reveal" style="text-align:center;">
-            <p class="eyebrow">FAQ</p>
-            <h2 class="section-title">Frequently asked questions</h2>
-            <p class="section-subtitle">
-              Clear answers about how RENTDE works for your rental portfolio.
-            </p>
-          </div>
-
-          <div class="faq-list">
-            <div class="faq-item is-open" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="true"><span>What is RENTDE?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">RENTDE is a centralized rental property management platform built for landlords and property managers to organize properties, units, tenant records, rent invoices, payments, rent revisions, and financial reports in one workspace.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Who can use RENTDE?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">RENTDE is designed for individual landlords managing a few apartments or houses as well as property managers overseeing multiple residential and commercial portfolios.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I manage multiple properties?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can register multiple residential or commercial properties, define individual rental units under each property, and filter your dashboard and reports across all properties or a specific building.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I track partially paid rent?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. When recording payments against a monthly rent invoice, RENTDE automatically updates the invoice status between Unpaid, Partially Paid, Overdue, and Paid while tracking the remaining outstanding balance.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I record rent increases?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can record immediate or scheduled rent increases and decreases by fixed amount or percentage, specify an effective date, and preserve historical rent revision records for each tenancy.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I maintain tenant records?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. RENTDE stores structured tenant profiles, contact information, security deposits, move-in and move-out dates, agreement details, and complete tenancy lifecycle history.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Is my property data secure?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Each owner workspace is isolated on the server and database layer, protected by hashed passwords, HTTP-only session cookies, role-based permissions, and workspace audit logging.</p></div></div>
-            </div>
-            <div class="faq-item" data-faq-item>
-              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I download reports?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
-              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can generate rental income, outstanding rent, overdue rent, occupancy, and expense reports and export them in CSV, Excel (XLSX), and PDF formats.</p></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. Contact Section -->
-      <section id="contact" class="section-surface">
-        <div class="container-max">
-          <div class="hero-grid" style="align-items:start;">
-            <div class="hero-copy">
-              <div class="reveal">
-                <p class="eyebrow">Contact</p>
-                <h2 class="section-title">Questions about RENTDE or Enterprise portfolios?</h2>
-                <p class="section-subtitle">
-                  Have questions about migrating property records, managing larger
-                  unit counts, or upcoming plans? Share your portfolio requirements
-                  or start directly with a free owner workspace.
-                </p>
-
-                <div style="margin-top:24px;border-radius:12px;border:1px solid #EAEAEA;background:#fff;padding:20px;">
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <div style="display:flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
-                      <i data-lucide="message-square" style="width:16px;height:16px;"></i>
+                <div class="card-content">
+                  <div class="preview-kpi-grid" style="margin-bottom:1.25rem;">
+                    <div class="preview-kpi-box">
+                      <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Collected</p>
+                      <p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;color:var(--primary);">₹3,42,000</p>
                     </div>
-                    <div>
-                      <p style="font-size:14px;font-weight:600;">Ready to explore right away?</p>
-                      <p style="margin-top:4px;font-size:12px;line-height:1.5;color:#737373;">
-                        You can create an isolated owner workspace in under a minute and start adding properties and tenants immediately.
-                      </p>
-                      <a href="/register" style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#176B52;">
-                        Create your workspace
-                        <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
-                      </a>
+                    <div class="preview-kpi-box">
+                      <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Outstanding</p>
+                      <p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;color:var(--danger);">₹28,500</p>
+                    </div>
+                    <div class="preview-kpi-box">
+                      <p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Receipts Issued</p>
+                      <p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">20</p>
+                    </div>
+                  </div>
+
+                  <!-- Clean editorial SVG bar chart -->
+                  <div style="border-top:1px solid var(--border);padding-top:1rem;">
+                    <div style="display:flex;align-items:flex-end;justify-content:space-between;height:132px;gap:12px;padding:0 8px;">
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:68%;background:var(--sage);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;color:var(--muted-fg);">Jul</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:74%;background:var(--sage);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;color:var(--muted-fg);">Aug</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:81%;background:var(--sage);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;color:var(--muted-fg);">Sep</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:78%;background:var(--sage);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;color:var(--muted-fg);">Oct</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:88%;background:var(--primary);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;color:var(--muted-fg);">Nov</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                        <div style="width:100%;max-width:34px;height:94%;background:var(--primary);border-radius:4px 4px 0 0;"></div>
+                        <span style="font-size:11px;font-weight:600;color:var(--foreground);">Dec</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div class="hero-preview-col">
-              <div class="reveal" data-delay="80">
-                <div style="border-radius:12px;border:1px solid #EAEAEA;background:#fff;padding:28px;box-shadow:var(--shadow-subtle);">
+      <!-- Section F: How It Works -->
+      <section id="how-it-works" class="section-stone">
+        <div class="container-max">
+          <div class="reveal" style="max-width:40rem;">
+            <p class="eyebrow">How It Works</p>
+            <h2 class="section-heading">Up and running in three clear steps.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-item reveal">
+              <p class="step-number">01</p>
+              <h3 style="margin-top:0.875rem;font-size:1.125rem;font-weight:600;">Add your properties</h3>
+              <p style="margin-top:0.5rem;font-size:0.9375rem;line-height:1.65;color:var(--muted-fg);">
+                Create your residential or commercial properties, define individual units, and set default monthly rent and deposit expectations.
+              </p>
+            </div>
+            <div class="step-item reveal" data-delay="80">
+              <p class="step-number">02</p>
+              <h3 style="margin-top:0.875rem;font-size:1.125rem;font-weight:600;">Organise tenants and rent</h3>
+              <p style="margin-top:0.5rem;font-size:0.9375rem;line-height:1.65;color:var(--muted-fg);">
+                Assign tenants to units, record tenancy start and end dates, and generate structured monthly rent invoices.
+              </p>
+            </div>
+            <div class="step-item reveal" data-delay="160">
+              <p class="step-number">03</p>
+              <h3 style="margin-top:0.875rem;font-size:1.125rem;font-weight:600;">Monitor your rental income</h3>
+              <p style="margin-top:0.5rem;font-size:0.9375rem;line-height:1.65;color:var(--muted-fg);">
+                Record full or partial payments, issue receipts, follow overdue balances, and export financial reports anytime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section G: Who It Is For -->
+      <section id="solutions" class="section-ivory">
+        <div class="container-max">
+          <div class="reveal" style="max-width:42rem;">
+            <p class="eyebrow">Who It Is For</p>
+            <h2 class="section-heading">Built for owners and managers who value clarity.</h2>
+          </div>
+
+          <div class="audience-grid">
+            <div class="audience-item reveal">
+              <i data-lucide="home" style="width:20px;height:20px;color:var(--primary);" aria-hidden="true"></i>
+              <h3 style="margin-top:0.875rem;font-size:1rem;font-weight:600;">Individual property owners</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--muted-fg);">
+                Keep a single apartment, villa, or rented floor organised without spreadsheets or lost receipts.
+              </p>
+            </div>
+            <div class="audience-item reveal" data-delay="60">
+              <i data-lucide="buildings" style="width:20px;height:20px;color:var(--primary);" aria-hidden="true"></i>
+              <h3 style="margin-top:0.875rem;font-size:1rem;font-weight:600;">Landlords with multiple properties</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--muted-fg);">
+                View occupancy, rent revisions, and pending payments across every building in one place.
+              </p>
+            </div>
+            <div class="audience-item reveal" data-delay="120">
+              <i data-lucide="briefcase" style="width:20px;height:20px;color:var(--primary);" aria-hidden="true"></i>
+              <h3 style="margin-top:0.875rem;font-size:1rem;font-weight:600;">Professional property managers</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--muted-fg);">
+                Maintain structured tenant directories, maintenance logs, and owner-ready reports.
+              </p>
+            </div>
+            <div class="audience-item reveal">
+              <i data-lucide="layers" style="width:20px;height:20px;color:var(--primary);" aria-hidden="true"></i>
+              <h3 style="margin-top:0.875rem;font-size:1rem;font-weight:600;">Residential property portfolios</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--muted-fg);">
+                Track multi-unit apartments, security deposits, move-in dates, and annual rent escalations.
+              </p>
+            </div>
+            <div class="audience-item reveal" data-delay="60">
+              <i data-lucide="store" style="width:20px;height:20px;color:var(--primary);" aria-hidden="true"></i>
+              <h3 style="margin-top:0.875rem;font-size:1rem;font-weight:600;">Commercial property owners</h3>
+              <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--muted-fg);">
+                Manage shops, offices, and commercial suites with clear lease terms and payment ledgers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section H: Trust, Control & FAQ -->
+      <section class="section-paper">
+        <div class="container-max">
+          <div class="editorial-split">
+            <div class="editorial-col-5 reveal">
+              <p class="eyebrow">Trust &amp; Control</p>
+              <h2 class="section-heading">Your portfolio records, isolated and under your control.</h2>
+              <p class="section-sub">
+                RENTDE keeps every owner workspace strictly scoped to its authenticated account, with organised records and full exportability.
+              </p>
+
+              <div class="editorial-feature-list">
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="lock" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Secure owner accounts</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Authenticated HTTP-only sessions and hashed credentials protect workspace access.</p>
+                  </div>
+                </div>
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="folder-check" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Organised property &amp; rental records</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Centralised tenancy agreements, payment receipts, expenses, and documents.</p>
+                  </div>
+                </div>
+                <div class="editorial-feature-row">
+                  <span class="editorial-feature-icon"><i data-lucide="shield-check" style="width:18px;height:18px;" aria-hidden="true"></i></span>
+                  <div>
+                    <p style="font-weight:600;">Controlled access to owner data</p>
+                    <p style="font-size:0.875rem;color:var(--muted-fg);">Owner-level isolation ensures your portfolio data belongs solely to your workspace.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-col-7 reveal" data-delay="80">
+              <p class="eyebrow">Common Questions</p>
+              <div class="faq-list">
+                <div class="faq-item is-open" data-faq-item>
+                  <button type="button" class="faq-trigger" aria-expanded="true">
+                    <span>Can I manage both residential and commercial properties?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                  </button>
+                  <div class="faq-answer">
+                    Yes. You can add residential apartments, houses, and commercial spaces under one workspace, each with its own units, default rent, and tenancy records.
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <span>How does RENTDE handle partial rent payments?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                  </button>
+                  <div class="faq-answer">
+                    When you record a payment against an invoice, RENTDE automatically updates the paid amount, remaining balance, and invoice status (Paid, Partially Paid, or Overdue) and generates a receipt.
+                  </div>
+                </div>
+                <div class="faq-item" data-faq-item>
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <span>Can I export my rental and payment records?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
+                  </button>
+                  <div class="faq-answer">
+                    Yes. From the Reports section inside your dashboard, you can export portfolio summaries and payment ledgers in CSV, Excel, and PDF formats.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section-ivory">
+        <div class="container-max">
+          <div class="editorial-split">
+            <div class="editorial-col-5 reveal">
+              <p class="eyebrow">Contact</p>
+              <h2 class="section-heading">Questions about setting up your workspace?</h2>
+              <p class="section-sub">
+                Send us a note and we will get back to you regarding onboarding your properties or portfolio workflow.
+              </p>
+            </div>
+
+            <div class="editorial-col-7 reveal" data-delay="80">
+              <div class="card">
+                <div class="card-content">
                   <form id="landing-contact-form" class="stack-md">
                     <div class="form-grid-2">
                       <div>
-                        <label for="contact-name" class="form-label">Your name</label>
-                        <input id="contact-name" class="form-input" required placeholder="Full name" />
+                        <label for="contact-name" class="form-label">Your Name</label>
+                        <input id="contact-name" type="text" required placeholder="Rajesh Sharma" class="form-input form-input-lg" />
                       </div>
                       <div>
-                        <label for="contact-email" class="form-label">Work or personal email</label>
-                        <input id="contact-email" type="email" class="form-input" required placeholder="you@example.com" />
+                        <label for="contact-email" class="form-label">Email Address</label>
+                        <input id="contact-email" type="email" required placeholder="rajesh@example.in" class="form-input form-input-lg" />
                       </div>
                     </div>
                     <div>
-                      <label for="contact-portfolio" class="form-label">Portfolio size</label>
-                      <select id="contact-portfolio" class="form-select">
-                        <option value="1-5 properties">1–5 properties (Individual Landlord)</option>
-                        <option value="6-20 properties">6–20 properties (Growing Portfolio)</option>
-                        <option value="20+ properties">20+ properties (Property Management Team)</option>
-                      </select>
+                      <label for="contact-message" class="form-label">Message</label>
+                      <textarea id="contact-message" rows="3" placeholder="Tell us about your properties or questions..." class="form-textarea"></textarea>
                     </div>
                     <div>
-                      <label for="contact-message" class="form-label">How can we help?</label>
-                      <textarea id="contact-message" class="form-textarea" required placeholder="Tell us about your properties, units, or questions..."></textarea>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;">
-                      <p style="font-size:12px;color:#737373;">We use these details solely to understand your inquiry.</p>
-                      <button type="submit" class="btn btn-primary btn-lg">Send Inquiry</button>
+                      <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
                     </div>
                   </form>
 
-                  <div id="landing-contact-success" class="hidden" style="padding:24px 0;text-align:center;">
-                    <div style="margin:0 auto;display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:9999px;background:#E9F5EE;color:#1F7A4D;">
-                      <i data-lucide="check-circle-2" style="width:24px;height:24px;"></i>
-                    </div>
-                    <h3 style="margin-top:16px;font-size:18px;font-weight:600;">Inquiry recorded</h3>
-                    <p style="margin:8px auto 0;max-width:28rem;font-size:14px;color:#737373;">
-                      Thank you, <span id="contact-success-name"></span>. You can also sign up directly to start setting up your properties and tenants right away.
-                    </p>
-                    <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-                      <a href="/register" class="btn btn-primary btn-md">
-                        Get Started Free <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                      </a>
-                      <button type="button" id="contact-send-another" class="btn btn-outline btn-md">
-                        Send another note
-                      </button>
-                    </div>
+                  <div id="landing-contact-success" class="hidden" style="padding:1rem 0;">
+                    <p style="font-weight:600;color:var(--primary);">Thank you, <span id="contact-success-name"></span>.</p>
+                    <p style="margin-top:0.25rem;font-size:0.875rem;color:var(--muted-fg);">Your message has been noted. You can also create your workspace right away.</p>
+                    <button type="button" id="contact-send-another" class="btn btn-outline btn-sm" style="margin-top:1rem;">Send another message</button>
                   </div>
                 </div>
               </div>
@@ -1264,84 +843,70 @@
         </div>
       </section>
 
-      <!-- 10. Final CTA -->
-      <section class="section-white">
-        <div class="container-max">
-          <div class="reveal">
-            <div style="border-radius:16px;border:1px solid #EAEAEA;background:#F7F8F7;padding:48px 24px;text-align:center;">
-              <p class="eyebrow">Get Started</p>
-              <h2 style="margin:12px auto 0;max-width:42rem;font-size:30px;font-weight:600;letter-spacing:-0.02em;">
-                Take control of your rental business.
-              </h2>
-              <p style="margin:16px auto 0;max-width:36rem;font-size:15px;line-height:1.6;color:#737373;">
-                Spend less time managing records and more time growing your property portfolio.
-              </p>
-              <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;">
-                <a href="/register" class="btn btn-primary btn-lg" style="min-height:44px;padding:0.625rem 1.5rem;">
-                  Get Started with RENTDE
-                  <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                </a>
-                <a href="/login" class="btn btn-outline btn-lg" style="min-height:44px;padding:0.625rem 1.5rem;">
-                  Sign In
-                </a>
-              </div>
-            </div>
+      <!-- Section I: Final CTA -->
+      <section class="section-forest">
+        <div class="container-max" style="text-align:center;max-width:44rem;">
+          <p class="eyebrow" style="color:var(--sage);">Start Today</p>
+          <h2 class="section-heading" style="color:var(--bg);">
+            Bring calm structure to every property you own.
+          </h2>
+          <p style="margin-top:1rem;font-size:1.0625rem;line-height:1.65;color:rgba(246,244,238,0.82);">
+            Create your RENTDE workspace in minutes and keep properties, tenants, and rental income organised in one place.
+          </p>
+          <div style="margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.875rem;">
+            <a href="/register" class="btn btn-lg" style="background-color:var(--bg);color:var(--primary);font-weight:600;min-height:46px;padding:0.75rem 1.5rem;">
+              Create Account
+              <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
+            </a>
+            <a href="/login" class="btn btn-lg" style="border:1px solid rgba(246,244,238,0.35);color:var(--bg);min-height:46px;padding:0.75rem 1.5rem;">
+              Sign In
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- 11. Footer -->
+    <!-- Section J: Footer -->
     <footer class="landing-footer">
       <div class="container-max">
         <div class="footer-grid">
-          <div class="footer-brand-col">
+          <div>
             <a href="/#home" aria-label="RENTDE Home" class="logo-link">
               <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-footer" />
             </a>
-            <p style="margin-top:12px;font-size:12px;font-weight:500;letter-spacing:0.03em;color:#176B52;">
-              Your Properties. Your Income. Under Control.
-            </p>
-            <p style="margin-top:12px;max-width:24rem;font-size:14px;line-height:1.6;color:#737373;">
-              RENTDE is a modern rental property management platform helping
-              landlords and property managers keep properties, tenants, rent
-              collections, and rental income organized in one centralized workspace.
+            <p style="margin-top:0.875rem;max-width:20rem;font-size:0.875rem;line-height:1.6;color:var(--muted-fg);">
+              Rental property management workspace for property owners and portfolio managers.
             </p>
           </div>
 
-          <div class="footer-links-col">
-            <div class="footer-links-grid">
-              <div>
-                <h3 style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Product</h3>
-                <ul class="stack-sm" style="margin-top:16px;gap:10px;font-size:14px;color:#737373;">
-                  <li><a href="/#features">Features</a></li>
-                  <li><a href="/#how-it-works">How It Works</a></li>
-                  <li><a href="/#showcase">Product Preview</a></li>
-                  <li><a href="/#solutions">Solutions</a></li>
-                </ul>
-              </div>
-              <div>
-                <h3 style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Platform</h3>
-                <ul class="stack-sm" style="margin-top:16px;gap:10px;font-size:14px;color:#737373;">
-                  <li><a href="/#pricing">Pricing</a></li>
-                  <li><a href="/#faq">FAQ</a></li>
-                  <li><a href="/#contact">Contact</a></li>
-                  <li><a href="/login">Sign In</a></li>
-                  <li><a href="/register">Get Started</a></li>
-                </ul>
-              </div>
-              <div>
-                <h3 style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Legal</h3>
-                <ul class="stack-sm" style="margin-top:16px;gap:10px;font-size:14px;color:#737373;">
-                  <li><a href="/privacy">Privacy Policy</a></li>
-                  <li><a href="/terms">Terms of Service</a></li>
-                </ul>
-              </div>
-            </div>
+          <div>
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="/#features">Features</a></li>
+              <li><a href="/#how-it-works">How It Works</a></li>
+              <li><a href="/#solutions">Solutions</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-heading">Workspace</p>
+            <ul class="footer-links">
+              <li><a href="/login">Sign In</a></li>
+              <li><a href="/register">Create Account</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-heading">Legal</p>
+            <ul class="footer-links">
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+            </ul>
           </div>
         </div>
 
-        <div style="margin-top:48px;padding-top:24px;border-top:1px solid #EAEAEA;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:#737373;">
+        <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:0.75rem;color:var(--muted-fg);">
           <p>© <span id="footer-year">2026</span> RENTDE. All rights reserved.</p>
           <p>Your Properties. Your Income. Under Control.</p>
         </div>

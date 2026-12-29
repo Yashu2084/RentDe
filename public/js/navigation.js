@@ -57,7 +57,7 @@ function buildNavHtml(currentPath, unreadNotifications, collapsed = false) {
           !collapsed &&
           item.href === "/notifications" &&
           unreadNotifications > 0
-            ? `<span class="badge badge-primary" style="background:#176B52;color:#fff;border:none;border-radius:9999px;font-size:10px;padding:1px 6px;">${
+            ? `<span class="badge badge-primary" style="background:var(--primary);color:#fff;border:none;border-radius:9999px;font-size:10px;padding:1px 6px;">${
                 unreadNotifications > 99 ? "99+" : unreadNotifications
               }</span>`
             : "";
@@ -68,7 +68,7 @@ function buildNavHtml(currentPath, unreadNotifications, collapsed = false) {
              ${collapsed ? `title="${escapeHtml(item.label)}"` : ""}>
             <span class="sidebar-link-main">
               <i data-lucide="${item.icon}" style="width:16px;height:16px;color:${
-                active ? "#176B52" : "#737373"
+                active ? "var(--primary)" : "var(--muted-fg)"
               };flex-shrink:0;"></i>
               ${collapsed ? "" : `<span>${escapeHtml(item.label)}</span>`}
             </span>
@@ -116,13 +116,13 @@ export async function initAppShell({ activePath } = {}) {
 
       <div class="sidebar-workspace-row">
         <div id="sidebar-workspace-meta" style="min-width:0;padding-right:0.5rem;">
-          <p style="font-size:11px;font-weight:500;color:#737373;">Workspace</p>
-          <p class="truncate" style="font-size:12px;font-weight:600;color:#171717;">${escapeHtml(
+          <p style="font-size:11px;font-weight:500;color:var(--muted-fg);">Workspace</p>
+          <p class="truncate" style="font-size:12px;font-weight:600;color:var(--foreground);">${escapeHtml(
             organization.name
           )}</p>
         </div>
         <button type="button" id="sidebar-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar"
-          style="border:none;background:transparent;padding:6px;border-radius:6px;color:#737373;">
+          style="border:none;background:transparent;padding:6px;border-radius:6px;color:var(--muted-fg);">
           <i data-lucide="panel-left-close" id="collapse-icon" style="width:16px;height:16px;"></i>
         </button>
       </div>
@@ -134,20 +134,20 @@ export async function initAppShell({ activePath } = {}) {
       <div class="sidebar-footer">
         <div class="sidebar-user-box" id="sidebar-user-expanded">
           <div style="min-width:0;">
-            <p class="truncate" style="font-size:12px;font-weight:600;color:#171717;">${escapeHtml(
+            <p class="truncate" style="font-size:12px;font-weight:600;color:var(--foreground);">${escapeHtml(
               user.name
             )}</p>
-            <p class="truncate" style="font-size:11px;color:#737373;">${escapeHtml(
+            <p class="truncate" style="font-size:11px;color:var(--muted-fg);">${escapeHtml(
               user.email
             )}</p>
           </div>
           <button type="button" class="js-logout-btn" title="Sign out" aria-label="Sign out"
-            style="border:none;background:transparent;padding:6px;border-radius:4px;color:#737373;">
+            style="border:none;background:transparent;padding:6px;border-radius:4px;color:var(--muted-fg);">
             <i data-lucide="log-out" style="width:16px;height:16px;"></i>
           </button>
         </div>
         <button type="button" class="js-logout-btn hidden" id="sidebar-user-collapsed" title="Sign out" aria-label="Sign out"
-          style="width:100%;display:flex;align-items:center;justify-content:center;border:none;background:#F7F8F7;padding:8px;border-radius:6px;color:#737373;">
+          style="width:100%;display:flex;align-items:center;justify-content:center;border:none;background:var(--surface-muted);padding:8px;border-radius:6px;color:var(--muted-fg);">
           <i data-lucide="log-out" style="width:16px;height:16px;"></i>
         </button>
       </div>
@@ -160,7 +160,7 @@ export async function initAppShell({ activePath } = {}) {
             <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-sidebar" />
           </a>
           <button type="button" id="mobile-drawer-close" aria-label="Close navigation menu"
-            style="border:none;background:transparent;padding:6px;border-radius:6px;color:#737373;">
+            style="border:none;background:transparent;padding:6px;border-radius:6px;color:var(--muted-fg);">
             <i data-lucide="x" style="width:20px;height:20px;"></i>
           </button>
         </div>
@@ -169,10 +169,10 @@ export async function initAppShell({ activePath } = {}) {
         </nav>
         <div class="sidebar-footer">
           <div style="margin-bottom:0.625rem;padding:0 0.25rem;">
-            <p class="truncate" style="font-size:12px;font-weight:600;color:#171717;">${escapeHtml(
+            <p class="truncate" style="font-size:12px;font-weight:600;color:var(--foreground);">${escapeHtml(
               user.name
             )}</p>
-            <p class="truncate" style="font-size:11px;color:#737373;">${escapeHtml(
+            <p class="truncate" style="font-size:11px;color:var(--muted-fg);">${escapeHtml(
               user.email
             )}</p>
           </div>
@@ -198,7 +198,7 @@ export async function initAppShell({ activePath } = {}) {
             </a>
 
             <form id="desktop-search-form" class="topbar-search-desktop">
-              <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#737373;pointer-events:none;"></i>
+              <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted-fg);pointer-events:none;"></i>
               <input type="search" id="desktop-search-input" class="topbar-search-input"
                 placeholder="Search properties, units, tenants, receipts..." />
             </form>
@@ -218,7 +218,7 @@ export async function initAppShell({ activePath } = {}) {
               <i data-lucide="bell" style="width:16px;height:16px;"></i>
               ${
                 unreadNotifications > 0
-                  ? `<span style="position:absolute;right:-4px;top:-4px;display:flex;height:16px;min-width:16px;align-items:center;justify-content:center;border-radius:9999px;background:#176B52;padding:0 4px;font-size:10px;font-weight:600;color:#fff;">${
+                  ? `<span style="position:absolute;right:-4px;top:-4px;display:flex;height:16px;min-width:16px;align-items:center;justify-content:center;border-radius:9999px;background:var(--primary);padding:0 4px;font-size:10px;font-weight:600;color:#fff;">${
                       unreadNotifications > 9 ? "9+" : unreadNotifications
                     }</span>`
                   : ""
@@ -227,9 +227,9 @@ export async function initAppShell({ activePath } = {}) {
           </div>
         </div>
 
-        <form id="mobile-search-form" class="hidden sm-hidden" style="border-top:1px solid #EAEAEA;background:#fff;padding:0.625rem 0.75rem;">
+        <form id="mobile-search-form" class="hidden sm-hidden" style="border-top:1px solid var(--border);background:var(--surface);padding:0.625rem 0.75rem;">
           <div style="position:relative;">
-            <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#737373;pointer-events:none;"></i>
+            <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted-fg);pointer-events:none;"></i>
             <input type="search" id="mobile-search-input" class="topbar-search-input" placeholder="Search properties, units, tenants..." />
           </div>
         </form>

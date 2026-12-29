@@ -52,7 +52,7 @@ async function renderRentList() {
 
       <div class="card" style="padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-          <span style="font-size:12px;font-weight:500;color:#737373;">Generate Monthly Invoices:</span>
+          <span style="font-size:12px;font-weight:500;color:var(--muted-fg);">Generate Monthly Invoices:</span>
           <select id="gen-month" class="form-select" style="height:32px;width:auto;font-size:12px;">${monthOptions}</select>
           <input id="gen-year" type="number" value="${defYear}" class="form-input" style="height:32px;width:5rem;font-size:12px;" />
           <button type="button" id="gen-invoices-btn" class="btn btn-primary btn-sm">
@@ -72,7 +72,7 @@ async function renderRentList() {
           <option value="WAIVED" ${status === "WAIVED" ? "selected" : ""}>Waived</option>
           <option value="CANCELLED" ${status === "CANCELLED" ? "selected" : ""}>Cancelled</option>
         </select>
-        <button type="submit" class="btn btn-outline btn-md" style="background:#F7F8F7;">Filter</button>
+        <button type="submit" class="btn btn-outline btn-md" style="background:var(--surface-muted);">Filter</button>
       </form>
 
       ${
@@ -88,19 +88,19 @@ async function renderRentList() {
                 ${invoices
                   .map(
                     (inv) => `<tr>
-                      <td><a href="/rent/invoices/${inv.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                      <td><a href="/rent/invoices/${inv.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                         inv.invoiceNumber
                       )}</a></td>
-                      <td class="font-mono" style="font-size:12px;color:#737373;">${escapeHtml(
+                      <td class="font-mono" style="font-size:12px;color:var(--muted-fg);">${escapeHtml(
                         inv.billingPeriodKey
                       )}</td>
                       <td><a href="/tenants/${inv.tenant.id}">${escapeHtml(
                         inv.tenant.fullName
                       )}</a></td>
-                      <td style="color:#737373;">${escapeHtml(
+                      <td style="color:var(--muted-fg);">${escapeHtml(
                         inv.property.name
                       )} · ${escapeHtml(inv.unit.unitNumber)}</td>
-                      <td style="color:#737373;">${formatDateIN(inv.dueDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(inv.dueDate)}</td>
                       <td>${renderStatusBadge(inv.status)}</td>
                       <td class="text-right tabular-nums">${formatINR(inv.totalAmount)}</td>
                       <td class="text-right tabular-nums" style="color:#1F7A4D;">${formatINR(
@@ -142,7 +142,7 @@ async function renderRentList() {
         fb.textContent = `Generated ${res.createdCount} invoice(s); skipped ${res.skippedCount} already billed.`;
         setTimeout(() => renderRentList(), 600);
       } catch (err) {
-        fb.style.color = "#B83A3A";
+        fb.style.color = "var(--danger)";
         fb.textContent =
           err instanceof ApiError ? err.message : "Failed to generate invoices";
       } finally {
@@ -200,20 +200,20 @@ async function renderInvoiceDetail() {
       </div>
 
       <div class="kpi-grid-4">
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Status</p><div style="margin-top:8px;">${renderStatusBadge(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Status</p><div style="margin-top:8px;">${renderStatusBadge(
           inv.status
-        )}</div><p style="margin-top:8px;font-size:12px;color:#737373;">Due: ${formatDateIN(
+        )}</div><p style="margin-top:8px;font-size:12px;color:var(--muted-fg);">Due: ${formatDateIN(
           inv.dueDate
         )}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Total Invoice</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Total Invoice</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;">${formatINR(
           inv.totalAmount
-        )}</p><p style="margin-top:4px;font-size:12px;color:#737373;">Base ${formatINR(
+        )}</p><p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Base ${formatINR(
           inv.baseRent
         )} + Charges ${formatINR(inv.additionalCharges)}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Amount Paid</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:#1F7A4D;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Amount Paid</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:#1F7A4D;">${formatINR(
           inv.paidAmount
         )}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:#737373;">Outstanding Balance</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:#B83A3A;">${formatINR(
+        <div class="card"><div class="card-content" style="padding:16px;"><p style="font-size:12px;color:var(--muted-fg);">Outstanding Balance</p><p class="tabular-nums" style="margin-top:4px;font-size:20px;font-weight:600;color:var(--danger);">${formatINR(
           inv.outstandingAmount
         )}</p></div></div>
       </div>
@@ -229,17 +229,17 @@ async function renderInvoiceDetail() {
         <div class="card-content">
           ${
             inv.allocations.length === 0
-              ? `<p style="font-size:14px;color:#737373;">No payment allocations applied to this invoice yet.</p>`
+              ? `<p style="font-size:14px;color:var(--muted-fg);">No payment allocations applied to this invoice yet.</p>`
               : `<div class="stack-sm" style="font-size:14px;">
                   ${inv.allocations
                     .map(
                       (a) => `
-                    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EAEAEA;padding-bottom:8px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px;">
                       <div>
-                        <a href="/payments/${a.payment.id}" style="font-weight:500;color:#176B52;">${escapeHtml(
+                        <a href="/payments/${a.payment.id}" style="font-weight:500;color:var(--primary);">${escapeHtml(
                           a.payment.receiptNumber
                         )}</a>
-                        <span style="margin-left:8px;font-size:12px;color:#737373;">${formatDateIN(
+                        <span style="margin-left:8px;font-size:12px;color:var(--muted-fg);">${formatDateIN(
                           a.payment.paymentDate
                         )} · ${escapeHtml(a.payment.paymentMethod)}${
                           a.isReversed ? " (REVERSED)" : ""
@@ -404,7 +404,7 @@ async function renderRentRevisions() {
               <input id="rev-reason" value="Annual rent escalation" placeholder="Annual lease renewal / Market adjustment" class="form-input" />
             </div>
 
-            <div id="rev-live-preview" class="stack-sm" style="border-radius:6px;border:1px solid #EAEAEA;background:#F7F8F7;padding:12px;font-size:12px;"></div>
+            <div id="rev-live-preview" class="stack-sm" style="border-radius:6px;border:1px solid var(--border);background:var(--surface-muted);padding:12px;font-size:12px;"></div>
 
             <div style="display:flex;justify-content:flex-end;">
               <button type="submit" id="rev-submit-btn" class="btn btn-primary btn-md">Save Rent Revision</button>
@@ -427,20 +427,20 @@ async function renderRentRevisions() {
                   .map(
                     (r) => `<tr>
                       <td style="font-weight:500;">${escapeHtml(r.tenancy.tenant.fullName)}</td>
-                      <td style="color:#737373;">${escapeHtml(
+                      <td style="color:var(--muted-fg);">${escapeHtml(
                         r.tenancy.property.name
                       )} · ${escapeHtml(r.tenancy.unit.unitNumber)}</td>
                       <td>${escapeHtml(r.revisionType)} (${escapeHtml(r.changeMode)})</td>
-                      <td style="color:#737373;">${formatDateIN(r.effectiveDate)}</td>
+                      <td style="color:var(--muted-fg);">${formatDateIN(r.effectiveDate)}</td>
                       <td class="text-right tabular-nums">${formatINR(r.previousRent)}</td>
-                      <td class="text-right tabular-nums" style="font-weight:600;color:#176B52;">${formatINR(
+                      <td class="text-right tabular-nums" style="font-weight:600;color:var(--primary);">${formatINR(
                         r.revisedRent
                       )}</td>
                       <td>${renderStatusBadge(r.status)}</td>
                       <td>${
                         r.status === "SCHEDULED"
                           ? `<button type="button" class="btn btn-outline btn-sm js-cancel-rev" data-rev-id="${r.id}">Cancel</button>`
-                          : `<span style="font-size:12px;color:#737373;">—</span>`
+                          : `<span style="font-size:12px;color:var(--muted-fg);">—</span>`
                       }</td>
                     </tr>`
                   )
@@ -478,10 +478,10 @@ async function renderRentRevisions() {
     )} to ${formatINR(revised)} effective ${eff}.${reason ? ` Reason: ${reason}.` : ""}`;
 
     previewEl.innerHTML = `
-      <div style="font-weight:500;">Current: ${formatINR(currentRent)} → New: <span style="color:#176B52;">${formatINR(
+      <div style="font-weight:500;">Current: ${formatINR(currentRent)} → New: <span style="color:var(--primary);">${formatINR(
         revised
       )}</span></div>
-      <p style="color:#737373;"><strong>Notification preview:</strong> ${escapeHtml(msg)}</p>
+      <p style="color:var(--muted-fg);"><strong>Notification preview:</strong> ${escapeHtml(msg)}</p>
     `;
   }
 

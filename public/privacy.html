@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | RENTDE</title>
   <link rel="icon" href="/images/rentde-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/global.css" />
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/landing.css" />
 </head>
 <body>
-  <div style="min-height:100vh;background:#FFFFFF;color:#171717;">
+  <div style="min-height:100vh;background-color:var(--bg);color:var(--foreground);">
     <header id="landing-header" class="landing-header">
       <div class="container-max landing-header-inner">
         <a href="/#home" aria-label="RENTDE Home" class="logo-link">
@@ -26,26 +29,26 @@
 
     <main class="container-max" style="max-width:48rem;padding-top:4rem;padding-bottom:5rem;">
       <p class="eyebrow">Legal</p>
-      <h1 style="margin-top:8px;font-size:30px;font-weight:600;letter-spacing:-0.02em;">Privacy Policy</h1>
-      <p style="margin-top:12px;font-size:14px;color:#737373;">
+      <h1 class="font-serif" style="margin-top:8px;font-size:2.25rem;line-height:1.15;">Privacy Policy</h1>
+      <p style="margin-top:12px;font-size:0.9375rem;color:var(--muted-fg);">
         RENTDE is designed for property owners and managers to keep rental records organized inside isolated workspaces.
       </p>
 
-      <div class="stack-lg" style="margin-top:32px;padding-top:32px;border-top:1px solid #EAEAEA;font-size:14px;line-height:1.65;color:#737373;">
+      <div class="stack-lg" style="margin-top:32px;padding-top:32px;border-top:1px solid var(--border);font-size:0.9375rem;line-height:1.7;color:var(--muted-fg);">
         <section>
-          <h2 style="font-size:16px;font-weight:600;color:#171717;">1. Information Stored in Your Workspace</h2>
+          <h2 style="font-size:1rem;font-weight:600;color:var(--foreground);">1. Information Stored in Your Workspace</h2>
           <p style="margin-top:8px;">
             When you register for RENTDE, we store your account details (name, email address, optional mobile number, and workspace name) along with the property, unit, tenant, invoice, payment, and document records you enter into your workspace.
           </p>
         </section>
         <section>
-          <h2 style="font-size:16px;font-weight:600;color:#171717;">2. Workspace Isolation &amp; Security</h2>
+          <h2 style="font-size:1rem;font-weight:600;color:var(--foreground);">2. Workspace Isolation &amp; Security</h2>
           <p style="margin-top:8px;">
             Passwords are stored using cryptographic hashing, sessions use HTTP-only cookies, and workspace records are scoped to your organization at the application and database query layers.
           </p>
         </section>
         <section>
-          <h2 style="font-size:16px;font-weight:600;color:#171717;">3. Data Ownership &amp; Exports</h2>
+          <h2 style="font-size:1rem;font-weight:600;color:var(--foreground);">3. Data Ownership &amp; Exports</h2>
           <p style="margin-top:8px;">
             You retain ownership of your property and financial records and may export workspace reports in CSV, Excel, or PDF formats from the Reports section of your dashboard.
           </p>
@@ -53,8 +56,8 @@
       </div>
     </main>
 
-    <footer class="landing-footer" style="border-top:1px solid #EAEAEA;">
-      <div class="container-max" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#737373;">
+    <footer class="landing-footer" style="border-top:1px solid var(--border);">
+      <div class="container-max" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted-fg);">
         <p>© <span id="footer-year">2026</span> RENTDE. All rights reserved.</p>
         <div style="display:flex;gap:16px;">
           <a href="/privacy">Privacy Policy</a>

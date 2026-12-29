@@ -18,7 +18,7 @@ function renderSearchBanner(q, searchResults) {
     <div class="card" style="border-color:rgba(23,107,82,0.3);">
       <div class="card-header">
         <h3 class="card-title">Search results for &ldquo;${escapeHtml(q)}&rdquo;</h3>
-        <a href="/dashboard" style="font-size:12px;font-weight:500;color:#737373;">Clear search</a>
+        <a href="/dashboard" style="font-size:12px;font-weight:500;color:var(--muted-fg);">Clear search</a>
       </div>
       <div class="card-content kpi-grid-4" style="font-size:12px;">
         <div>
@@ -27,7 +27,7 @@ function renderSearchBanner(q, searchResults) {
             ${searchResults.properties
               .map(
                 (p) =>
-                  `<li><a href="/properties/${p.id}" style="color:#176B52;">${escapeHtml(
+                  `<li><a href="/properties/${p.id}" style="color:var(--primary);">${escapeHtml(
                     p.name
                   )} (${escapeHtml(p.city)})</a></li>`
               )
@@ -40,7 +40,7 @@ function renderSearchBanner(q, searchResults) {
             ${searchResults.units
               .map(
                 (u) =>
-                  `<li><a href="/properties/${u.property.id}/units" style="color:#176B52;">${escapeHtml(
+                  `<li><a href="/properties/${u.property.id}/units" style="color:var(--primary);">${escapeHtml(
                     u.property.name
                   )} · Unit ${escapeHtml(u.unitNumber)}</a></li>`
               )
@@ -53,7 +53,7 @@ function renderSearchBanner(q, searchResults) {
             ${searchResults.tenants
               .map(
                 (t) =>
-                  `<li><a href="/tenants/${t.id}" style="color:#176B52;">${escapeHtml(
+                  `<li><a href="/tenants/${t.id}" style="color:var(--primary);">${escapeHtml(
                     t.fullName
                   )} (${escapeHtml(t.mobileNumber)})</a></li>`
               )
@@ -68,7 +68,7 @@ function renderSearchBanner(q, searchResults) {
             ${searchResults.payments
               .map(
                 (pay) =>
-                  `<li><a href="/payments/${pay.id}" style="color:#176B52;">${escapeHtml(
+                  `<li><a href="/payments/${pay.id}" style="color:var(--primary);">${escapeHtml(
                     pay.receiptNumber
                   )} · ${escapeHtml(pay.tenant.fullName)}</a></li>`
               )
@@ -76,7 +76,7 @@ function renderSearchBanner(q, searchResults) {
             ${searchResults.documents
               .map(
                 (doc) =>
-                  `<li><a href="/documents" style="color:#4778A8;">${escapeHtml(
+                  `<li><a href="/documents" style="color:var(--secondary);">${escapeHtml(
                     doc.name
                   )}</a></li>`
               )
@@ -154,43 +154,43 @@ async function loadDashboard() {
             .join("")}
         </select>
 
-        <button type="submit" class="btn btn-outline btn-md" style="background:#F7F8F7;">
+        <button type="submit" class="btn btn-outline btn-md" style="background:var(--surface-muted);">
           Apply Filters
         </button>
       </form>
 
-      <div class="kpi-grid-4">
-        <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Expected Rent (${escapeHtml(rangeLabel)})</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;">${formatINR(kpis.monthlyExpectedRent)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Collection Rate: ${kpis.collectionRate}%</p>
-        </div></div>
-        <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Rent Collected</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#176B52;">${formatINR(kpis.rentCollected)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Completed ledger payments</p>
-        </div></div>
-        <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Pending Rent</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#9C6514;">${formatINR(kpis.pendingRent)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Total open invoice balances</p>
-        </div></div>
-        <div class="card"><div class="card-content" style="padding:16px;">
-          <p style="font-size:12px;font-weight:500;color:#737373;">Overdue Rent</p>
-          <p class="tabular-nums" style="margin-top:4px;font-size:24px;font-weight:600;color:#B83A3A;">${formatINR(kpis.overdueRent)}</p>
-          <p style="margin-top:4px;font-size:12px;color:#737373;">Past due date</p>
-        </div></div>
+      <div class="kpi-strip">
+        <div class="kpi-strip-cell">
+          <p style="font-size:12px;font-weight:600;color:var(--muted-fg);">Expected Rent (${escapeHtml(rangeLabel)})</p>
+          <p class="tabular-nums" style="margin-top:6px;font-size:24px;font-weight:700;color:var(--foreground);">${formatINR(kpis.monthlyExpectedRent)}</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Collection Rate: ${kpis.collectionRate}%</p>
+        </div>
+        <div class="kpi-strip-cell">
+          <p style="font-size:12px;font-weight:600;color:var(--muted-fg);">Rent Collected</p>
+          <p class="tabular-nums" style="margin-top:6px;font-size:24px;font-weight:700;color:var(--primary);">${formatINR(kpis.rentCollected)}</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Completed ledger payments</p>
+        </div>
+        <div class="kpi-strip-cell">
+          <p style="font-size:12px;font-weight:600;color:var(--muted-fg);">Pending Rent</p>
+          <p class="tabular-nums" style="margin-top:6px;font-size:24px;font-weight:700;color:var(--warning);">${formatINR(kpis.pendingRent)}</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Total open invoice balances</p>
+        </div>
+        <div class="kpi-strip-cell">
+          <p style="font-size:12px;font-weight:600;color:var(--muted-fg);">Overdue Rent</p>
+          <p class="tabular-nums" style="margin-top:6px;font-size:24px;font-weight:700;color:var(--danger);">${formatINR(kpis.overdueRent)}</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--muted-fg);">Past due date</p>
+        </div>
       </div>
 
-      <div class="kpi-grid-8">
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Properties</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;">${kpis.totalProperties}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Total Units</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;">${kpis.totalUnits}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Occupied</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;color:#176B52;">${kpis.occupiedUnits}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Vacant</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;">${kpis.vacantUnits}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Occupancy</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;">${kpis.occupancyRate}%</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Active Tenants</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;">${kpis.activeTenants}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Upcoming</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;color:#4778A8;">${kpis.upcomingTenants}</p></div></div>
-        <div class="card"><div class="card-content" style="padding:14px;"><p style="font-size:11px;color:#737373;">Leaving</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:600;color:#9C6514;">${kpis.tenantsLeaving}</p></div></div>
+      <div class="portfolio-stone-band">
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Properties</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">${kpis.totalProperties}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Total Units</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">${kpis.totalUnits}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Occupied</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;color:var(--primary);">${kpis.occupiedUnits}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Vacant</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">${kpis.vacantUnits}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Occupancy</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">${kpis.occupancyRate}%</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Active Tenants</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;">${kpis.activeTenants}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Upcoming</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;color:var(--secondary);">${kpis.upcomingTenants}</p></div>
+        <div><p style="font-size:11px;font-weight:600;color:var(--muted-fg);">Leaving</p><p class="tabular-nums" style="margin-top:4px;font-size:18px;font-weight:700;color:var(--warning);">${kpis.tenantsLeaving}</p></div>
       </div>
 
       <div class="grid-2col">
@@ -209,32 +209,32 @@ async function loadDashboard() {
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">
-              <i data-lucide="alert-circle" style="width:16px;height:16px;color:#B83A3A;"></i>
+              <i data-lucide="alert-circle" style="width:16px;height:16px;color:var(--danger);"></i>
               Overdue &amp; Due Today
             </h3>
-            <a href="/rent?status=OVERDUE" style="font-size:12px;font-weight:500;color:#176B52;">View all</a>
+            <a href="/rent?status=OVERDUE" style="font-size:12px;font-weight:500;color:var(--primary);">View all</a>
           </div>
           <div class="card-content stack-sm">
             ${
               sections.overdueInvoices.length === 0 &&
               sections.dueTodayInvoices.length === 0
-                ? `<p style="font-size:14px;color:#737373;">All due invoices are settled. No overdue balances.</p>`
+                ? `<p style="font-size:14px;color:var(--muted-fg);">All due invoices are settled. No overdue balances.</p>`
                 : [
                     ...sections.overdueInvoices.map(
                       (inv) => `
-                        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EAEAEA;padding-bottom:10px;font-size:12px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:12px;">
                           <div>
                             <a href="/rent/invoices/${inv.id}" style="font-weight:600;">${escapeHtml(
                               inv.tenant.fullName
                             )}</a>
-                            <p style="color:#737373;">${escapeHtml(
+                            <p style="color:var(--muted-fg);">${escapeHtml(
                               inv.property.name
                             )} · Unit ${escapeHtml(
                               inv.unit.unitNumber
                             )} · Due ${formatDateIN(inv.dueDate)}</p>
                           </div>
                           <div style="text-align:right;">
-                            <span class="tabular-nums" style="font-weight:600;color:#B83A3A;">${formatINR(
+                            <span class="tabular-nums" style="font-weight:600;color:var(--danger);">${formatINR(
                               inv.outstandingAmount
                             )}</span>
                             <div style="margin-top:2px;">${renderBadge("OVERDUE", "danger")}</div>
@@ -243,16 +243,16 @@ async function loadDashboard() {
                     ),
                     ...sections.dueTodayInvoices.map(
                       (inv) => `
-                        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EAEAEA;padding-bottom:10px;font-size:12px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:12px;">
                           <div>
                             <a href="/rent/invoices/${inv.id}" style="font-weight:600;">${escapeHtml(
                               inv.tenant.fullName
                             )}</a>
-                            <p style="color:#737373;">${escapeHtml(
+                            <p style="color:var(--muted-fg);">${escapeHtml(
                               inv.property.name
                             )} · Unit ${escapeHtml(inv.unit.unitNumber)} · Due Today</p>
                           </div>
-                          <span class="tabular-nums" style="font-weight:600;color:#9C6514;">${formatINR(
+                          <span class="tabular-nums" style="font-weight:600;color:var(--warning);">${formatINR(
                             inv.outstandingAmount
                           )}</span>
                         </div>`
@@ -266,27 +266,27 @@ async function loadDashboard() {
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Recent Payments</h3>
-            <a href="/payments" style="font-size:12px;font-weight:500;color:#176B52;">View ledger</a>
+            <a href="/payments" style="font-size:12px;font-weight:500;color:var(--primary);">View ledger</a>
           </div>
           <div class="card-content stack-sm">
             ${
               sections.recentPayments.length === 0
-                ? `<p style="font-size:14px;color:#737373;">No payments recorded yet.</p>`
+                ? `<p style="font-size:14px;color:var(--muted-fg);">No payments recorded yet.</p>`
                 : sections.recentPayments
                     .map(
                       (pay) => `
-                      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EAEAEA;padding-bottom:10px;font-size:12px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:12px;">
                         <div>
-                          <a href="/payments/${pay.id}" style="font-weight:600;color:#176B52;">${escapeHtml(
+                          <a href="/payments/${pay.id}" style="font-weight:600;color:var(--primary);">${escapeHtml(
                             pay.tenant.fullName
                           )}</a>
-                          <p style="color:#737373;">${escapeHtml(
+                          <p style="color:var(--muted-fg);">${escapeHtml(
                             pay.property.name
                           )} · Unit ${escapeHtml(pay.unit.unitNumber)} · ${formatDateIN(
                             pay.paymentDate
                           )} (${escapeHtml(pay.paymentMethod)})</p>
                         </div>
-                        <span class="tabular-nums" style="font-weight:600;color:#176B52;">${formatINR(
+                        <span class="tabular-nums" style="font-weight:600;color:var(--primary);">${formatINR(
                           pay.amountReceived
                         )}</span>
                       </div>`
@@ -300,7 +300,7 @@ async function loadDashboard() {
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">
-              <i data-lucide="calendar-clock" style="width:16px;height:16px;color:#4778A8;"></i>
+              <i data-lucide="calendar-clock" style="width:16px;height:16px;color:var(--secondary);"></i>
               Move-Ins, Move-Outs &amp; Agreements
             </h3>
           </div>
@@ -309,15 +309,15 @@ async function loadDashboard() {
               <p style="font-weight:600;">Upcoming Move-Ins (${sections.upcomingMoveIns.length})</p>
               ${
                 sections.upcomingMoveIns.length === 0
-                  ? `<p style="margin-top:4px;color:#737373;">None scheduled.</p>`
+                  ? `<p style="margin-top:4px;color:var(--muted-fg);">None scheduled.</p>`
                   : `<ul class="stack-sm" style="margin-top:6px;gap:4px;">${sections.upcomingMoveIns
                       .map(
                         (t) =>
-                          `<li style="display:flex;justify-content:space-between;"><a href="/tenancies/${t.id}" style="color:#176B52;">${escapeHtml(
+                          `<li style="display:flex;justify-content:space-between;"><a href="/tenancies/${t.id}" style="color:var(--primary);">${escapeHtml(
                             t.tenant.fullName
                           )} (${escapeHtml(t.property.name)} · ${escapeHtml(
                             t.unit.unitNumber
-                          )})</a><span style="color:#737373;">${formatDateIN(
+                          )})</a><span style="color:var(--muted-fg);">${formatDateIN(
                             t.moveInDate
                           )}</span></li>`
                       )
@@ -328,15 +328,15 @@ async function loadDashboard() {
               <p style="font-weight:600;">Upcoming Move-Outs (${sections.upcomingMoveOuts.length})</p>
               ${
                 sections.upcomingMoveOuts.length === 0
-                  ? `<p style="margin-top:4px;color:#737373;">None in notice period.</p>`
+                  ? `<p style="margin-top:4px;color:var(--muted-fg);">None in notice period.</p>`
                   : `<ul class="stack-sm" style="margin-top:6px;gap:4px;">${sections.upcomingMoveOuts
                       .map(
                         (t) =>
-                          `<li style="display:flex;justify-content:space-between;"><a href="/tenancies/${t.id}" style="color:#9C6514;">${escapeHtml(
+                          `<li style="display:flex;justify-content:space-between;"><a href="/tenancies/${t.id}" style="color:var(--warning);">${escapeHtml(
                             t.tenant.fullName
                           )} (${escapeHtml(t.property.name)} · ${escapeHtml(
                             t.unit.unitNumber
-                          )})</a><span style="color:#737373;">${formatDateIN(
+                          )})</a><span style="color:var(--muted-fg);">${formatDateIN(
                             t.expectedMoveOutDate
                           )}</span></li>`
                       )
@@ -347,7 +347,7 @@ async function loadDashboard() {
               <p style="font-weight:600;">Agreements Expiring (60d) (${sections.expiringAgreements.length})</p>
               ${
                 sections.expiringAgreements.length === 0
-                  ? `<p style="margin-top:4px;color:#737373;">No agreements expiring within 60 days.</p>`
+                  ? `<p style="margin-top:4px;color:var(--muted-fg);">No agreements expiring within 60 days.</p>`
                   : `<ul class="stack-sm" style="margin-top:6px;gap:4px;">${sections.expiringAgreements
                       .map(
                         (a) =>
@@ -371,30 +371,30 @@ async function loadDashboard() {
               <p style="font-weight:600;">Vacant Units (${sections.vacantUnitsList.length})</p>
               ${
                 sections.vacantUnitsList.length === 0
-                  ? `<p style="margin-top:4px;color:#737373;">100% occupied.</p>`
+                  ? `<p style="margin-top:4px;color:var(--muted-fg);">100% occupied.</p>`
                   : `<ul class="stack-sm" style="margin-top:6px;gap:4px;">${sections.vacantUnitsList
                       .map(
                         (u) =>
-                          `<li style="display:flex;justify-content:space-between;"><a href="/properties/${u.property.id}/units" style="color:#176B52;display:inline-flex;align-items:center;gap:4px;">${escapeHtml(
+                          `<li style="display:flex;justify-content:space-between;"><a href="/properties/${u.property.id}/units" style="color:var(--primary);display:inline-flex;align-items:center;gap:4px;">${escapeHtml(
                             u.property.name
-                          )} · Unit ${escapeHtml(u.unitNumber)}<i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a><span class="tabular-nums" style="color:#737373;">${formatINR(
+                          )} · Unit ${escapeHtml(u.unitNumber)}<i data-lucide="arrow-right" style="width:12px;height:12px;"></i></a><span class="tabular-nums" style="color:var(--muted-fg);">${formatINR(
                             u.defaultRent
                           )}/mo</span></li>`
                       )
                       .join("")}</ul>`
               }
             </div>
-            <div style="border-top:1px solid #EAEAEA;padding-top:12px;">
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
               <p style="font-weight:600;">Recent Activity</p>
               ${
                 sections.recentActivity.length === 0
-                  ? `<p style="margin-top:4px;color:#737373;">No workspace activity yet.</p>`
+                  ? `<p style="margin-top:4px;color:var(--muted-fg);">No workspace activity yet.</p>`
                   : `<ul class="stack-sm" style="margin-top:6px;gap:6px;">${sections.recentActivity
                       .map(
                         (log) =>
                           `<li style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><span>${escapeHtml(
                             log.summary
-                          )}</span><span style="flex-shrink:0;color:#737373;">${formatDateTimeIN(
+                          )}</span><span style="flex-shrink:0;color:var(--muted-fg);">${formatDateTimeIN(
                             log.createdAt
                           )}</span></li>`
                       )
@@ -423,21 +423,21 @@ async function loadDashboard() {
       document.getElementById("chart-monthly"),
       charts.monthlySeries,
       [
-        { key: "expected", name: "Expected", color: "#4778A8" },
-        { key: "collected", name: "Collected", color: "#176B52" },
+        { key: "expected", name: "Expected", color: "#A7B8A2" },
+        { key: "collected", name: "Collected", color: "#244B3B" },
       ]
     );
     if (charts.propertyIncome.length > 0) {
       renderGroupedBarChart(
         document.getElementById("chart-property"),
         charts.propertyIncome,
-        [{ key: "collected", name: "Collected Rent", color: "#176B52" }]
+        [{ key: "collected", name: "Collected Rent", color: "#244B3B" }]
       );
     } else {
       renderGroupedBarChart(
         document.getElementById("chart-property"),
         charts.monthlySeries,
-        [{ key: "collected", name: "Collected Rent", color: "#176B52" }]
+        [{ key: "collected", name: "Collected Rent", color: "#244B3B" }]
       );
     }
   };
