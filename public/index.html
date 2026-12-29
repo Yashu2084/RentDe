@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RENTDE — Your Properties. Your Income. Under Control.</title>
-  <meta name="description" content="RENTDE is a modern rental property management platform for landlords and property managers. Manage properties, tenants, rent tracking, revisions, and rental income from one organised workspace." />
+  <title>RENTDE — Rental Property Management, Without the Chaos.</title>
+  <meta name="description" content="RENTDE is a modern rental property management platform for landlords and property managers. Manage properties, tenants, rent tracking, revisions, and rental income from one centralized dashboard." />
   <meta property="og:title" content="RENTDE — Your Properties. Your Income. Under Control." />
-  <meta property="og:description" content="Manage properties, tenants and rental income from one beautifully organised workspace." />
+  <meta property="og:description" content="Manage your properties, stay ahead of rent payments, track your income and keep every tenancy organized — all from one simple platform." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="RENTDE" />
+  <meta property="og:site_name" content="RentFlow" />
   <meta property="og:image" content="/images/rentde-og.jpg" />
   <link rel="icon" href="/images/rentde-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,8 +25,8 @@
     <!-- Navbar -->
     <header id="landing-header" class="landing-header">
       <div class="container-max landing-header-inner">
-        <a href="/#home" aria-label="RENTDE Home" class="logo-link" style="padding:4px 0;">
-          <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-navbar" />
+        <a href="/#home" aria-label="RentFlow Home" class="logo-link" style="padding:4px 0;">
+          <img src="/images/rentde-logo.png" alt="RentFlow" class="logo-img logo-navbar" />
         </a>
 
         <nav aria-label="Primary navigation" class="landing-nav-desktop">
@@ -555,12 +555,47 @@
       <!-- Section D & E: Rent, Payments & Financial Clarity -->
       <section class="section-ivory">
         <div class="container-max">
-          <div class="editorial-split">
-            <div class="editorial-col-5 reveal">
-              <p class="eyebrow">Rent, Payments &amp; Financial Clarity</p>
-              <h2 class="section-heading">Know what is due, collected, and outstanding every month.</h2>
-              <p class="section-sub">
-                Track monthly rent invoices across Paid, Partial, and Overdue states, record payments with traceable receipts, and review portfolio performance over time.
+          <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+            <div style="max-width:42rem;">
+              <p class="eyebrow">Product Preview</p>
+              <h2 class="section-title">Your entire rental portfolio. One clear view.</h2>
+              <p class="section-subtitle">
+                Explore how RENTDE brings properties, tenants, rent invoices,
+                and income analytics together in a single calm interface.
+              </p>
+            </div>
+            <span style="border-radius:6px;border:1px solid #EAEAEA;background:#fff;padding:4px 12px;font-size:12px;font-weight:500;color:#737373;">
+              Sample Workspace View
+            </span>
+          </div>
+
+          <div role="tablist" aria-label="Product workspace views" class="showcase-tablist">
+            <button type="button" role="tab" id="showcase-tab-dashboard" data-showcase-tab="dashboard" aria-selected="true" aria-controls="showcase-tabpanel" class="showcase-tab is-active">
+              <i data-lucide="layout-dashboard" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Owner Dashboard</span>
+            </button>
+            <button type="button" role="tab" id="showcase-tab-properties" data-showcase-tab="properties" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
+              <i data-lucide="building-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Property Management</span>
+            </button>
+            <button type="button" role="tab" id="showcase-tab-tenants" data-showcase-tab="tenants" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
+              <i data-lucide="users" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Tenant Records</span>
+            </button>
+            <button type="button" role="tab" id="showcase-tab-collection" data-showcase-tab="collection" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
+              <i data-lucide="receipt-indian-rupee" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Rent Collection</span>
+            </button>
+            <button type="button" role="tab" id="showcase-tab-analytics" data-showcase-tab="analytics" aria-selected="false" aria-controls="showcase-tabpanel" class="showcase-tab">
+              <i data-lucide="bar-chart-3" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Income Analytics</span>
+            </button>
+          </div>
+
+          <div id="showcase-tabpanel" role="tabpanel" aria-labelledby="showcase-tab-dashboard" class="preview-window" style="margin-top:20px;box-shadow:0 10px 30px -14px rgba(23,23,23,0.1);">
+            <div class="preview-chrome" style="padding:12px 20px;">
+              <p id="showcase-caption" style="font-size:12px;font-weight:500;color:#171717;">
+                Track expected rent, collected payments, pending balances, and occupancy across your entire portfolio.
               </p>
 
               <div class="editorial-feature-list">
@@ -680,8 +715,12 @@
       <section id="solutions" class="section-ivory">
         <div class="container-max">
           <div class="reveal" style="max-width:42rem;">
-            <p class="eyebrow">Who It Is For</p>
-            <h2 class="section-heading">Built for owners and managers who value clarity.</h2>
+            <p class="eyebrow">Who Is RENTDE For?</p>
+            <h2 class="section-title">Designed for owners and teams managing rental income</h2>
+            <p class="section-subtitle">
+              Whether you oversee a handful of residential apartments or manage
+              multiple commercial and residential buildings, RENTDE adapts to your portfolio.
+            </p>
           </div>
 
           <div class="audience-grid">
@@ -727,20 +766,22 @@
       <!-- Section H: Trust, Control & FAQ -->
       <section class="section-paper">
         <div class="container-max">
-          <div class="editorial-split">
-            <div class="editorial-col-5 reveal">
-              <p class="eyebrow">Trust &amp; Control</p>
-              <h2 class="section-heading">Your portfolio records, isolated and under your control.</h2>
-              <p class="section-sub">
-                RENTDE keeps every owner workspace strictly scoped to its authenticated account, with organised records and full exportability.
-              </p>
+          <div class="reveal" style="max-width:42rem;">
+            <p class="eyebrow">Pricing</p>
+            <h2 class="section-title">Simple plans designed to grow with your portfolio</h2>
+            <p class="section-subtitle">
+              Final subscription pricing is coming soon. Create your workspace
+              now to explore RENTDE or reach out to our team for larger portfolios.
+            </p>
+          </div>
 
-              <div class="editorial-feature-list">
-                <div class="editorial-feature-row">
-                  <span class="editorial-feature-icon"><i data-lucide="lock" style="width:18px;height:18px;" aria-hidden="true"></i></span>
-                  <div>
-                    <p style="font-weight:600;">Secure owner accounts</p>
-                    <p style="font-size:0.875rem;color:var(--muted-fg);">Authenticated HTTP-only sessions and hashed credentials protect workspace access.</p>
+          <div class="pricing-grid">
+            <div class="reveal" data-delay="0">
+              <div class="pricing-card">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <h3 style="font-size:18px;font-weight:600;">Starter</h3>
+                    <span style="border-radius:9999px;background:#F7F8F7;padding:2px 10px;font-size:11px;font-weight:500;color:#737373;">Early Access</span>
                   </div>
                 </div>
                 <div class="editorial-feature-row">
@@ -756,41 +797,72 @@
                     <p style="font-weight:600;">Controlled access to owner data</p>
                     <p style="font-size:0.875rem;color:var(--muted-fg);">Owner-level isolation ensures your portfolio data belongs solely to your workspace.</p>
                   </div>
+                  <p style="margin-top:8px;font-size:14px;color:#737373;">For professional property management businesses with larger portfolio requirements.</p>
+                  <div style="margin-top:20px;padding:16px 0;border-top:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA;">
+                    <p style="font-size:20px;font-weight:600;">Contact Team</p>
+                    <p style="margin-top:4px;font-size:12px;color:#737373;">Tailored onboarding for larger operational teams.</p>
+                  </div>
+                  <ul class="stack-sm" style="margin-top:20px;gap:12px;font-size:14px;">
+                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Larger portfolio requirements</span></li>
+                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Advanced management capabilities</span></li>
+                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Dedicated onboarding support</span></li>
+                    <li style="display:flex;align-items:flex-start;gap:10px;"><i data-lucide="check" style="width:16px;height:16px;color:#176B52;margin-top:2px;"></i><span>Structured multi-property workflows</span></li>
+                  </ul>
+                </div>
+                <div style="margin-top:28px;">
+                  <a href="/#contact" class="btn btn-outline btn-lg w-full">
+                    Contact Us <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                  </a>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div class="editorial-col-7 reveal" data-delay="80">
-              <p class="eyebrow">Common Questions</p>
-              <div class="faq-list">
-                <div class="faq-item is-open" data-faq-item>
-                  <button type="button" class="faq-trigger" aria-expanded="true">
-                    <span>Can I manage both residential and commercial properties?</span>
-                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                  </button>
-                  <div class="faq-answer">
-                    Yes. You can add residential apartments, houses, and commercial spaces under one workspace, each with its own units, default rent, and tenancy records.
-                  </div>
-                </div>
-                <div class="faq-item" data-faq-item>
-                  <button type="button" class="faq-trigger" aria-expanded="false">
-                    <span>How does RENTDE handle partial rent payments?</span>
-                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                  </button>
-                  <div class="faq-answer">
-                    When you record a payment against an invoice, RENTDE automatically updates the paid amount, remaining balance, and invoice status (Paid, Partially Paid, or Overdue) and generates a receipt.
-                  </div>
-                </div>
-                <div class="faq-item" data-faq-item>
-                  <button type="button" class="faq-trigger" aria-expanded="false">
-                    <span>Can I export my rental and payment records?</span>
-                    <i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i>
-                  </button>
-                  <div class="faq-answer">
-                    Yes. From the Reports section inside your dashboard, you can export portfolio summaries and payment ledgers in CSV, Excel, and PDF formats.
-                  </div>
-                </div>
-              </div>
+      <!-- 8. FAQ Section -->
+      <section id="faq" class="section-white">
+        <div class="container-max" style="max-width:56rem;">
+          <div class="reveal" style="text-align:center;">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">Frequently asked questions</h2>
+            <p class="section-subtitle">
+              Clear answers about how RENTDE works for your rental portfolio.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item is-open" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="true"><span>What is RENTDE?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">RENTDE is a centralized rental property management platform built for landlords and property managers to organize properties, units, tenant records, rent invoices, payments, rent revisions, and financial reports in one workspace.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Who can use RENTDE?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">RENTDE is designed for individual landlords managing a few apartments or houses as well as property managers overseeing multiple residential and commercial portfolios.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I manage multiple properties?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can register multiple residential or commercial properties, define individual rental units under each property, and filter your dashboard and reports across all properties or a specific building.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I track partially paid rent?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. When recording payments against a monthly rent invoice, RENTDE automatically updates the invoice status between Unpaid, Partially Paid, Overdue, and Paid while tracking the remaining outstanding balance.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I record rent increases?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can record immediate or scheduled rent increases and decreases by fixed amount or percentage, specify an effective date, and preserve historical rent revision records for each tenancy.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I maintain tenant records?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. RENTDE stores structured tenant profiles, contact information, security deposits, move-in and move-out dates, agreement details, and complete tenancy lifecycle history.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Is my property data secure?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Each owner workspace is isolated on the server and database layer, protected by hashed passwords, HTTP-only session cookies, role-based permissions, and workspace audit logging.</p></div></div>
+            </div>
+            <div class="faq-item" data-faq-item>
+              <h3><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I download reports?</span><i data-lucide="chevron-down" class="faq-chevron" style="width:16px;height:16px;"></i></button></h3>
+              <div class="faq-panel"><div class="faq-panel-inner"><p style="font-size:14px;line-height:1.6;color:#737373;">Yes. You can generate rental income, outstanding rent, overdue rent, occupancy, and expense reports and export them in CSV, Excel (XLSX), and PDF formats.</p></div></div>
             </div>
           </div>
         </div>
@@ -799,13 +871,35 @@
       <!-- Contact Section -->
       <section id="contact" class="section-ivory">
         <div class="container-max">
-          <div class="editorial-split">
-            <div class="editorial-col-5 reveal">
-              <p class="eyebrow">Contact</p>
-              <h2 class="section-heading">Questions about setting up your workspace?</h2>
-              <p class="section-sub">
-                Send us a note and we will get back to you regarding onboarding your properties or portfolio workflow.
-              </p>
+          <div class="hero-grid" style="align-items:start;">
+            <div class="hero-copy">
+              <div class="reveal">
+                <p class="eyebrow">Contact</p>
+                <h2 class="section-title">Questions about RENTDE or Enterprise portfolios?</h2>
+                <p class="section-subtitle">
+                  Have questions about migrating property records, managing larger
+                  unit counts, or upcoming plans? Share your portfolio requirements
+                  or start directly with a free owner workspace.
+                </p>
+
+                <div style="margin-top:24px;border-radius:12px;border:1px solid #EAEAEA;background:#fff;padding:20px;">
+                  <div style="display:flex;align-items:flex-start;gap:12px;">
+                    <div style="display:flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:8px;background:#EAF3EF;color:#176B52;">
+                      <i data-lucide="message-square" style="width:16px;height:16px;"></i>
+                    </div>
+                    <div>
+                      <p style="font-size:14px;font-weight:600;">Ready to explore right away?</p>
+                      <p style="margin-top:4px;font-size:12px;line-height:1.5;color:#737373;">
+                        You can create an isolated owner workspace in under a minute and start adding properties and tenants immediately.
+                      </p>
+                      <a href="/register" style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#176B52;">
+                        Create your workspace
+                        <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="editorial-col-7 reveal" data-delay="80">
@@ -843,24 +937,28 @@
         </div>
       </section>
 
-      <!-- Section I: Final CTA -->
-      <section class="section-forest">
-        <div class="container-max" style="text-align:center;max-width:44rem;">
-          <p class="eyebrow" style="color:var(--sage);">Start Today</p>
-          <h2 class="section-heading" style="color:var(--bg);">
-            Bring calm structure to every property you own.
-          </h2>
-          <p style="margin-top:1rem;font-size:1.0625rem;line-height:1.65;color:rgba(246,244,238,0.82);">
-            Create your RENTDE workspace in minutes and keep properties, tenants, and rental income organised in one place.
-          </p>
-          <div style="margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.875rem;">
-            <a href="/register" class="btn btn-lg" style="background-color:var(--bg);color:var(--primary);font-weight:600;min-height:46px;padding:0.75rem 1.5rem;">
-              Create Account
-              <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
-            </a>
-            <a href="/login" class="btn btn-lg" style="border:1px solid rgba(246,244,238,0.35);color:var(--bg);min-height:46px;padding:0.75rem 1.5rem;">
-              Sign In
-            </a>
+      <!-- 10. Final CTA -->
+      <section class="section-white">
+        <div class="container-max">
+          <div class="reveal">
+            <div style="border-radius:16px;border:1px solid #EAEAEA;background:#F7F8F7;padding:48px 24px;text-align:center;">
+              <p class="eyebrow">Get Started</p>
+              <h2 style="margin:12px auto 0;max-width:42rem;font-size:30px;font-weight:600;letter-spacing:-0.02em;">
+                Take control of your rental business.
+              </h2>
+              <p style="margin:16px auto 0;max-width:36rem;font-size:15px;line-height:1.6;color:#737373;">
+                Spend less time managing records and more time growing your property portfolio.
+              </p>
+              <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;">
+                <a href="/register" class="btn btn-primary btn-lg" style="min-height:44px;padding:0.625rem 1.5rem;">
+                  Get Started with RENTDE
+                  <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
+                <a href="/login" class="btn btn-outline btn-lg" style="min-height:44px;padding:0.625rem 1.5rem;">
+                  Sign In
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -870,12 +968,17 @@
     <footer class="landing-footer">
       <div class="container-max">
         <div class="footer-grid">
-          <div>
+          <div class="footer-brand-col">
             <a href="/#home" aria-label="RENTDE Home" class="logo-link">
               <img src="/images/rentde-logo.png" alt="RENTDE" class="logo-img logo-footer" />
             </a>
-            <p style="margin-top:0.875rem;max-width:20rem;font-size:0.875rem;line-height:1.6;color:var(--muted-fg);">
-              Rental property management workspace for property owners and portfolio managers.
+            <p style="margin-top:12px;font-size:12px;font-weight:500;letter-spacing:0.03em;color:#176B52;">
+              Your Properties. Your Income. Under Control.
+            </p>
+            <p style="margin-top:12px;max-width:24rem;font-size:14px;line-height:1.6;color:#737373;">
+              RENTDE is a modern rental property management platform helping
+              landlords and property managers keep properties, tenants, rent
+              collections, and rental income organized in one centralized workspace.
             </p>
           </div>
 
@@ -906,7 +1009,7 @@
           </div>
         </div>
 
-        <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:0.75rem;color:var(--muted-fg);">
+        <div style="margin-top:48px;padding-top:24px;border-top:1px solid #EAEAEA;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:#737373;">
           <p>© <span id="footer-year">2026</span> RENTDE. All rights reserved.</p>
           <p>Your Properties. Your Income. Under Control.</p>
         </div>
